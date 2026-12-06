@@ -40,7 +40,7 @@ export function businessSchema() {
       },
     ],
     founder: { '@id': PERSON_ID },
-    knowsAbout: ['Local SEO', 'Google Ads', 'Web Design', 'Google Business Profile'],
+    knowsAbout: ['Local SEO', 'Web Design', 'Google Business Profile'],
     // Other official profiles for the business. Add the Google Business Profile link here once it's live.
     sameAs: [site.linkedin],
   };
@@ -63,13 +63,12 @@ export function personSchema() {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: 'Johnny Wilson',
+    url: url('/about'),
     jobTitle: 'Founder',
     image: `${SITE_URL}/images/johnny-wilson.jpg`,
     worksFor: { '@id': BUSINESS_ID },
     hasCredential: [
       { '@type': 'EducationalOccupationalCredential', name: 'Project Management Professional (PMP)', recognizedBy: { '@type': 'Organization', name: 'Project Management Institute' } },
-      { '@type': 'EducationalOccupationalCredential', name: 'Google Ads Creative Certification', recognizedBy: { '@type': 'Organization', name: 'Google' } },
-      { '@type': 'EducationalOccupationalCredential', name: 'Google Ads Measurement Certification', recognizedBy: { '@type': 'Organization', name: 'Google' } },
     ],
   };
 }
@@ -118,7 +117,7 @@ export function serviceSchemas(slug: ServiceSlug) {
 
 // Category signals for posts and projects. The category is one of the three services, and each
 // service page is the category's home: the visible tag links there, and the data below says so too.
-const CATEGORY_PATHS: Record<string, string> = { 'Local SEO': '/local-seo', 'Google Ads': '/google-ads', 'Web Design': '/website-design' };
+const CATEGORY_PATHS: Record<string, string> = { 'Local SEO': '/local-seo', 'Web Design': '/website-design' };
 const categoryPath = (category: string) => CATEGORY_PATHS[category] ?? '/';
 // Points at the Service described on that service page (see serviceSchemas).
 const categoryRef = (category: string) => ({ '@type': 'Service', '@id': `${url(categoryPath(category))}#service`, name: category });
@@ -170,7 +169,7 @@ export function articleSchema(post: { title: string; description: string; author
       about: categoryRef(post.service),
       isPartOf: { '@type': 'Blog', '@id': url('/blogs'), name: 'Porchlight Marketing Blog' },
       ...(post.date ? { datePublished: post.date, dateModified: post.date } : {}),
-      author: post.author === 'Johnny Wilson' ? { '@id': PERSON_ID, '@type': 'Person', name: 'Johnny Wilson' } : { '@type': 'Person', name: post.author },
+      author: post.author === 'Johnny Wilson' ? { '@id': PERSON_ID, '@type': 'Person', name: 'Johnny Wilson', url: url('/about') } : { '@type': 'Person', name: post.author },
       publisher: { '@id': BUSINESS_ID },
     },
     breadcrumbSchema([
@@ -190,7 +189,7 @@ export function areaSchema(area: { slug: string; city: string; description: stri
       '@type': 'Service',
       '@id': `${u}#service`,
       name: `Marketing for ${area.city} businesses`,
-      serviceType: ['Local SEO', 'Google Ads', 'Web Design'],
+      serviceType: ['Local SEO', 'Web Design'],
       description: area.description,
       url: u,
       provider: { '@id': BUSINESS_ID },

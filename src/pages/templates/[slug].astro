@@ -1,0 +1,43 @@
+---
+// One template design, laid out like the template site: the request panel on the left, the live demo filling the rest.
+// Kept out of search results.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TemplateForms from '../../components/TemplateForms.astro';
+import { templateDesigns, templateDemoUrl } from '../../data/site';
+
+export async function getStaticPaths() {
+  return templateDesigns.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+
+const { t } = Astro.props;
+const demo = templateDemoUrl(t);
+const title = `${t.name} Website Template | Porchlight Marketing`;
+const description = `Preview the ${t.name} website template from Porchlight Marketing in Lake Mary, FL, and request a free preview of your own site.`;
+---
+<BaseLayout title={title} description={description} current="templates" noindex>
+  <section class="tpl-app">
+    <aside class="tpl-panel">
+      <div class="tpl-panel-head">
+        <a class="tpl-back" href="/templates">&larr; All templates</a>
+        <p class="tpl-meta">Template {t.number} &middot; {t.name}</p>
+        <h1>Get your <span class="grad-text">free preview</span></h1>
+        <p class="tpl-intro">See your own business in {t.name}: your name, your services, built for you at no cost and in your inbox within 24 hours.</p>
+      </div>
+      <TemplateForms template={{ name: t.name, number: t.number }} />
+    </aside>
+    <div class="tpl-demo">
+      <div class="browser browser--live">
+        <div class="browser-bar"><i></i><i></i><i></i><span>{t.name} &middot; demo site</span><a class="browser-open" href={demo} target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
+        <span class="frame-scale" data-scale-frame>
+          <iframe src={demo} title={`Live demo of the ${t.name} template, shown as ${t.sample}`}></iframe>
+        </span>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const fit = () => document.querySelectorAll('[data-scale-frame]').forEach((el) => el.style.setProperty('--s', String(el.clientWidth / 1440)));
+      fit(); addEventListener('resize', fit);
+    })();
+  </script>
+</BaseLayout>

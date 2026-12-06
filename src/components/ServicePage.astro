@@ -1,5 +1,5 @@
 ---
-// Shared template for the Local SEO, Google Ads, and Web Design pages.
+// Shared template for the Local SEO and Web Design pages.
 // All of the copy comes from servicePages in src/data/site.ts.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -22,13 +22,13 @@ import { servicePages, testimonials } from '../data/site';
 import { seoFor } from '../data/seo';
 
 interface Props {
-  slug: 'local-seo' | 'google-ads' | 'website-design';
+  slug: 'local-seo' | 'website-design';
 }
 
 const { slug } = Astro.props;
 const s = servicePages[slug];
 const seo = seoFor(slug);
-const auditHref = '#audit';
+const auditHref = s.ctaHref;
 const testimonial = (testimonials as Record<string, { quote: string; name: string; role: string }>)[s.testimonial];
 
 const posts = await getCollection('blog', ({ data }) => !data.draft && data.service === s.blogService);
@@ -41,7 +41,7 @@ const blogTitle = `More on ${s.blogService === 'Local SEO' ? 'local SEO' : s.blo
     <PorchLight x="74%" w="760px" h="720px" />
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>{s.h1}</h1>
+        <h1 class="hg">{s.h1}</h1>
         <p class="lede">{s.intro}</p>
         <ul class="checks">
           {s.bullets.map((b: string) => (
@@ -75,8 +75,8 @@ const blogTitle = `More on ${s.blogService === 'Local SEO' ? 'local SEO' : s.blo
   <section class="section section--boards">
     <div class="wrap success">
       <div class="stack">
-        <h2>{s.successTitle}</h2>
-        {s.successParas.map((p: string) => <p class="measure" style="color:var(--muted)">{p}</p>)}
+        <h2 class="hg">{s.successTitle}</h2>
+        {s.successParas.map((p: string) => <p class="measure">{p}</p>)}
         <div class="cta-before" style="margin-top:.5rem"><CtaPair audit={s.audit} auditHref={auditHref} /></div>
       </div>
       <div class="success-list">
@@ -106,10 +106,10 @@ const blogTitle = `More on ${s.blogService === 'Local SEO' ? 'local SEO' : s.blo
       <div class="form-card" id="audit">
         <h2>{s.formTitle}</h2>
         <p class="sub"><Icon name="clock" />Takes less than a minute</p>
-        <AuditForm id={`${slug}-audit`} formName={`${s.audit} (${s.name} page)`} cta={`Get my ${s.audit.toLowerCase()}`} />
+        <AuditForm id={`${slug}-audit`} formName={`${s.audit} (${s.name} page)`} cta={`Get my ${s.audit.charAt(0).toLowerCase()}${s.audit.slice(1)}`} />
       </div>
       <div>
-        <SectionHead title={s.processTitle} intro={s.processIntro} />
+        <SectionHead title={s.processTitle} intro={s.processIntro} grad />
         <ol class="steps">
           {s.steps.map((st: { t: string; d: string; list?: string[]; after?: string }) => (
             <li class="step">
@@ -143,7 +143,7 @@ const blogTitle = `More on ${s.blogService === 'Local SEO' ? 'local SEO' : s.blo
   {work.length > 0 && (
     <section class="section section--boards">
       <div class="wrap">
-        <SectionHead title={`${s.name} portfolio`} center />
+        <SectionHead title={`${s.name} portfolio`} center grad />
         <div class="work-grid">
           {work.map((item) => <WorkCard item={item} />)}
         </div>
@@ -156,7 +156,7 @@ const blogTitle = `More on ${s.blogService === 'Local SEO' ? 'local SEO' : s.blo
     <div class:list={['wrap', 'pricing', { 'pricing--top': s.pricing.tiers }]}>
       <div class="stack">
         <h2>{s.pricing.title}</h2>
-        {s.pricing.paras.map((p: string) => <p class="measure" style="color:var(--muted)">{p}</p>)}
+        {s.pricing.paras.map((p: string) => <p class="measure">{p}</p>)}
         <div class="cta-before" style="margin-top:.75rem"><CtaPair audit={s.audit} auditHref={auditHref} /></div>
       </div>
       <div class="price-card on-dark">
@@ -185,13 +185,13 @@ const blogTitle = `More on ${s.blogService === 'Local SEO' ? 'local SEO' : s.blo
     </div>
   </section>
 
-  <Faq title={s.faqTitle} items={s.faqs} lede={s.faqLede} eyebrow="Questions" />
+  <Faq title={s.faqTitle} items={s.faqs} lede={s.faqLede} eyebrow="Questions" grad />
 
   <FinalCta title={s.finalTitle} text={s.finalText} audit={s.audit} auditHref={auditHref} />
 
   <section class="section section--paper">
     <div class="wrap">
-      <SectionHead title={blogTitle} center />
+      <SectionHead title={blogTitle} center grad />
       <div class="post-grid">
         {related.map((p) => <PostCard post={p} />)}
       </div>

@@ -11,6 +11,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/company/porchlight-mktg/',
   // Where the audit and contact forms send submissions (Formspree emails them to you).
   formEndpoint: 'https://formspree.io/f/mnpdjryd',
+  // Template showcase: prospects pick an industry and template there and request a preview through its own form.
+  templatesUrl: 'https://templates.porchlightmktg.com/',
   year: 2026,
   // Google Business Profile map. Paste the embed URL here (the src="..." value from Google Maps:
   // Share > Embed a map). Leave empty to show the illustrated placeholder map.
@@ -19,9 +21,25 @@ export const site = {
 
 export const services = [
   { slug: 'local-seo', name: 'Local SEO', short: 'Get found in Google Maps and local search.', icon: 'pin' },
-  { slug: 'google-ads', name: 'Google Ads', short: 'Show up when people are ready to call.', icon: 'ad' },
-  { slug: 'website-design', name: 'Web Design', short: 'A site that earns trust and gets inquiries.', icon: 'layout' },
+  { slug: 'website-design', name: 'Web Design', short: 'A new website you can see before you pay.', icon: 'layout' },
 ];
+
+// Template designs shown on /templates. Each design is demoed as a different industry on the template site;
+// a client's site uses the design with their own industry, branding and copy.
+export const templateDesigns = [
+  { slug: 'around-town', number: 1, name: 'Around Town', industry: 'Roofing', sample: 'a roofing company', industrySlug: 'roofing' },
+  { slug: 'open-door', number: 2, name: 'Open Door', industry: 'Landscaping', sample: 'a landscaping company', industrySlug: 'landscaping' },
+  { slug: 'on-call', number: 3, name: 'On Call', industry: 'Pool', sample: 'a pool company', industrySlug: 'pool' },
+  { slug: 'close-to-home', number: 4, name: 'Close to Home', industry: 'Home inspection', sample: 'a home inspection company', industrySlug: 'home-inspectors' },
+];
+// Sample sites on the web design page: three templates published as live demos on their own subdomains.
+// img is a full-length homepage screenshot (784px wide) used for the hover-to-scroll preview.
+export const sampleSites = [
+  { name: 'Around Town Pools', kind: 'Pool company', design: 'Around Town', number: 1, url: 'https://around-town-pools.porchlightmktg.com/', img: '/images/samples/around-town-pools.webp', w: 784, h: 4845 },
+  { name: 'Open Door Landscaping', kind: 'Landscaping company', design: 'Open Door', number: 2, url: 'https://open-door-landscaping.porchlightmktg.com/', img: '/images/samples/open-door-landscaping.webp', w: 784, h: 5209 },
+  { name: 'Close to Home Roofing', kind: 'Roofing company', design: 'Close to Home', number: 4, url: 'https://close-to-home-roofing.porchlightmktg.com/', img: '/images/samples/close-to-home-roofing.webp', w: 784, h: 4863 },
+];
+export const templateDemoUrl = (t: { slug: string; industrySlug: string }) => `${site.templatesUrl}${t.industrySlug}/${t.slug}/site/`;
 
 // Real reviews carried over from Gridline. Confirm each client is OK with the new brand.
 export const testimonials = {
@@ -34,13 +52,14 @@ export const servicePages: Record<string, any> = {
   'local-seo': {
     name: 'Local SEO',
     h1: 'Local SEO',
-    intro: 'Local SEO (local search engine optimization) helps nearby customers find your business on Google when they search for the services you offer.',
+    intro: 'Local SEO (search engine optimization) helps nearby customers find your business on Google when they search for the services you offer, whether you\'re improving the website you have or launching a new one.',
     bullets: [
       'Show up on Google for the core services your business provides',
       'Get seen in the Google Maps results people check first',
       'Bring more visits to your website from people <strong>in your area</strong>',
     ],
     audit: 'Free SEO Audit',
+    ctaHref: '/free-audit',
     visual: 'map',
     statsTitle: 'When somebody searches for your services, will they find your business?',
     statsIntro: 'Most people check Google first when they need a nearby business. Only a handful of companies earn the most visible spots, so if your website and Google Business Profile aren\'t set up well, those customers may choose a competitor. <em>Local SEO helps your business show up when people in your area are actively searching for the services you provide.</em>',
@@ -96,8 +115,8 @@ export const servicePages: Record<string, any> = {
     faqs: [
       { q: 'How long before I see new leads?', a: 'Early signs of progress usually show up within 60 to 90 days as pages are improved. Bigger gains tend to build over three to six months. Rankings and website visits are tracked through analytics, so progress can be measured along the way. Every market is different, so I never promise a specific ranking or number of leads.' },
       { q: 'Will my current website work for local SEO?', a: 'Often, yes. If your website can be crawled and edited, targeted updates may be enough. If a <a href="/website-design">new website</a> would do a better job, I\'ll walk through your options and only recommend what your business needs.' },
+      { q: 'I\'m planning a new website. Should I wait on local SEO?', a: 'No need to wait. Local SEO reaches well beyond your website, into your Google Business Profile and your listings across the web, so that work can start now. If a new website is on the way, we can plan the two together so your new pages launch ready for the searches you want.' },
       { q: 'What do you need to get started?', a: 'Access to your website and Google Business Profile, plus a list of what you offer and where you work. Details from recent jobs help shape your website content too. From there I can start your review and plan without a lot of long meetings.' },
-      { q: 'What if I need results sooner?', a: '<a href="/google-ads">Google Ads</a> can run alongside your SEO. Ads put your business in front of people right away while your organic visibility builds, so you can compete now while growing for the long run.' },
     ],
     finalTitle: 'Ready to get found in your area?',
     finalText: 'Showing up on Google starts with a simple first step. Send me your website and the cities you serve, and I\'ll review where you stand with a free SEO audit.',
@@ -105,157 +124,83 @@ export const servicePages: Record<string, any> = {
     faqLede: ['Wondering how local SEO would work for your business? Call', 'and we\'ll talk it through.'],
   },
 
-  'google-ads': {
-    name: 'Google Ads',
-    h1: 'Local Google Ads',
-    intro: 'With Google Ads, your business can show up at the top of Google and reach people who are actively looking for your services.',
-    bullets: [
-      'Show up first when people search for your services',
-      'Reach nearby people who need what you offer right now',
-      'Get calls and requests from people who are ready to hire',
-    ],
-    audit: 'Free Ads Audit',
-    visual: 'ad',
-    statsTitle: 'Where does your business show up when local customers search?',
-    statsIntro: 'When people nearby need a business they can contact now, they search Google. Google Ads can place your company near the top of those searches before potential customers choose a competitor. <em>Paid placement helps you quickly reach people who are actively searching for what you offer.</em>',
-    stats: [
-      { n: '52%', d: 'Of consumers started their last local search on Google', s: 'BrightLocal, 2026' },
-      { n: '$8', d: 'In profit for every $1 businesses spend on Google Ads', s: 'Google Economic Impact Report, 2024' },
-      { n: '7.52%', d: 'Average conversion rate for Google search ads', s: 'WordStream by LocaliQ, 2025' },
-    ],
-    successTitle: 'How you know Google Ads is working',
-    successParas: [
-      'Ad performance should be measured by outcomes that help your business grow. That means more qualified website visits, phone calls, form submissions, and opportunities from people actively searching for your services.',
-      'A focused paid search campaign helps turn high-intent searches into real inquiries, showing your ad to local customers right when they are ready to reach out.',
-    ],
-    successItems: [
-      { icon: 'clock', t: 'Traffic without the wait', d: 'Start bringing relevant visitors to your website soon after launch, instead of waiting months.' },
-      { icon: 'target', t: 'Buyer intent', d: 'Focus your budget on clicks from searches made by people ready to take action.' },
-      { icon: 'chart', t: 'Pay per click', d: 'You only pay when someone clicks your ad, which keeps spending in your control and easy to track.' },
-    ],
-    offerEyebrow: 'What\'s included',
-    offerTitle: 'Google Ads management, from setup to monthly reporting',
-    offerCols: 2,
-    offers: [
-      { icon: 'layers', t: 'Campaign buildout', d: 'Your pay-per-click (PPC) campaign built from the ground up so your ads show to nearby people who need your business.' },
-      { icon: 'calendar', t: 'Monthly management', d: 'Steady oversight that keeps costs in check and keeps your leads relevant.' },
-      { icon: 'phone', t: 'Conversion tracking', d: 'Tracking that shows which ads bring in calls and form requests, so you know where your money goes.' },
-      { icon: 'layout', t: 'Landing page upgrades', d: 'Updates to the pages your ads point to, so more of that traffic turns into people reaching out.' },
-    ],
-    formTitle: 'Start your free ads audit',
-    processTitle: 'How your managed Google Ads campaign comes together',
-    processIntro: 'Paid search works best with a clear plan, focused targeting, and steady refinement. My process is built to reach the right searchers and turn paid traffic into real inquiries. A typical launch takes about two weeks, and every step comes with a date ahead of time.',
-    steps: [
-      { t: 'Get your free ads audit', d: 'Your ads audit reviews whether paid search can bring in quality leads for your business, including:', list: ['Search demand for your services in your area', 'Whether your website is ready to turn ad traffic into inquiries', 'Which keywords are likely to bring the strongest leads', 'Where your current campaign could improve, if you already run ads'], after: 'You get a clear view of how paid search could support your business and where a better setup could help.' },
-      { t: 'Gather the details for setup', d: 'I collect the key details about your services, your service area, and how leads should reach your team. You approve a written plan for the full campaign before launch, so ad copy, negative keywords, and location targeting line up with the clients you want.' },
-      { t: 'Build the campaign and tracking', d: 'Your services are organized into clear ad groups with search ads written to match your brand. Conversion tracking goes in next, so you can see which ads are producing calls and requests.' },
-      { t: 'Launch and learning period', d: 'I help you choose a budget and schedule, then launch. Early quality checks and close monitoring give Google time to learn which searches work best, which sets a stable baseline.' },
-      { t: 'Monthly management', d: 'Budget, bids, ad groups, negative keywords, and search terms are managed each month, and ad copy is refreshed as needed. You receive monthly reports on traffic, conversions, return on ad spend, and recommended next steps.' },
-    ],
-    bio: {
-      title: 'Why businesses trust Porchlight with their ad budget',
-      text: 'I\'ve built and managed Google Ads campaigns for local businesses for years, and that experience goes into every account I take on. Ads are targeted to the cities you serve and organized so Google understands your services, keeping your budget on the searches that matter. Every adjustment aims at more relevant traffic and more real conversations with people who want your services, and each monthly report shows your key numbers and return on ad spend in plain terms.',
-      facts: [{ n: '150+', d: 'campaigns built' }, { n: '12.01x', d: 'average return on ad spend' }, { n: 'Google Ads', d: 'certified in Creative and Measurement' }],
-    },
-    pricing: {
-      title: 'Pricing for Google Ads',
-      paras: [
-        'Setup is priced by the number of ad groups your campaign needs, one for each service you want to promote. Every setup includes the full build plus three months of management, and you can continue month to month after that.',
-      ],
-      tiers: [
-        { n: '1 ad group', p: '$600', d: 'Best for focusing on a single, high-intent service.' },
-        { n: '2 ad groups', p: '$750', d: 'Promote more than one service without spreading the budget too thin.' },
-        { n: '3 ad groups', p: '$900', d: 'Broader coverage across your core services, still tightly targeted.' },
-        { n: '4 ad groups', p: '$1,050', d: 'For businesses offering several services in one clearly defined area.' },
-      ],
-      tierNote: 'Ongoing management usually runs $150 to $350 per month, depending on account size.',
-    },
-    testimonial: 'spencer',
-    faqTitle: 'Still have questions about Google Ads?',
-    faqs: [
-      { q: 'How long before there are results?', a: 'New traffic usually starts within the first few days as clicks come in. Higher-quality traffic and leads tend to develop over one to three months as the campaign gathers data, the budget settles, and targeting improves.' },
-      { q: 'Do I need a new website before I run ads?', a: 'No. As long as your pages load properly and contact options are easy to find, ads can send traffic to your current website. If <a href="/website-design">landing page updates</a> would help, I\'ll give you a list of recommended changes before launch.' },
-      { q: 'What budget do I need?', a: 'It depends on your goals, services, and area, but the lowest budget I usually recommend is $300 per month. That gives Google enough activity to collect useful data. A larger budget gathers data faster, which helps the campaign improve sooner.' },
-      { q: 'Can you guarantee this will work?', a: 'No one can honestly guarantee results from paid ads. Results depend on search demand, competition, budget, landing pages, and more. I manage your campaign closely using real data, and if I think another approach like <a href="/local-seo">local SEO</a> would be a better fit, I\'ll tell you.' },
-    ],
-    finalTitle: 'Ready to show up when people are searching?',
-    finalText: 'If you want to talk through timing, budget, your target area, or any questions, I\'m happy to help. Start with a free ads audit or just reach out.',
-    blogService: 'Google Ads',
-    faqLede: ['Have a question about budgets or targeting? Call', 'for a straight answer.'],
-  },
-
   'website-design': {
     name: 'Web Design',
-    h1: 'Web Design',
-    intro: 'Website design that helps local clients find you on Google, trust what they see, and reach out.',
-    bullets: [
-      'Turn more website visitors into <strong>calls and requests</strong>',
-      'Build trust and credibility with a professional design',
-      'Lose fewer leads with a site built to make contacting you easy',
-    ],
-    audit: 'Free Site Audit',
-    visual: 'phone',
-    statsTitle: 'When somebody visits your website, will they choose your business?',
-    statsIntro: 'Potential customers often visit your website before deciding whether to contact you. If it looks outdated, loads slowly, or makes information hard to find, they may choose a competitor instead. <em>A professional website helps you make a strong first impression, build trust, and turn more visitors into leads.</em>',
-    stats: [
-      { n: '46%', d: 'Of comments about a site\'s credibility focused on its design', s: 'Stanford University' },
-      { n: '3x', d: 'Higher conversion rate for a site that loads in 1 second instead of 5', s: 'Portent, 2022' },
-      { n: '53%', d: 'Of mobile visits are abandoned when a page takes over 3 seconds to load', s: 'Google' },
-    ],
-    successTitle: 'What a high-performing website can do for your business',
-    successParas: [
-      'Your website should give your business room to grow. I organize each site around your services, the areas you serve, and what your customers are looking for, so people can find you, understand what you do, and reach out.',
-      'Every page has a purpose. A clear structure supports broader reach, removes friction from the contact process, and sets your website up to make better use of future SEO and advertising.',
-    ],
-    successItems: [
-      { icon: 'pin', t: 'Regional visibility', d: 'A well-built website supports your visibility in Google search and Google Maps.' },
-      { icon: 'layout', t: 'Ready for inquiries', d: 'Clean design and clear next steps make visitors more likely to contact you.' },
-      { icon: 'phone', t: 'More ways to reach you', d: 'Easy calls, short forms, and clear buttons help turn visits into conversations.' },
-    ],
-    offerEyebrow: 'Web design services',
-    offerTitle: 'Each quote is built around what your site needs',
-    offers: [
-      { icon: 'layout', t: 'Website builds', d: 'A complete site built around your services and service area, with clear answers, easy navigation, and a simple path to contact you.' },
-      { icon: 'doc', t: 'Service pages', d: 'Focused pages for each core service, written to help you show up on Google and bring in inquiries.' },
-      { icon: 'search', t: 'SEO built in', d: 'On-page SEO handled from the start, so your pages are easier for nearby clients to find.' },
-      { icon: 'phone', t: 'Built for inquiries', d: 'Clear calls to action, better page flow, and short forms that make reaching out easy.' },
-      { icon: 'pin', t: 'Location pages', d: 'Pages for the towns you serve that help more nearby clients find their way to your website.' },
-      { icon: 'map', t: 'Sitewide localization', d: 'Your service areas reinforced across the site, so every page speaks to clients in the cities you serve.' },
-    ],
-    formTitle: 'Get your free site audit',
-    processTitle: 'The process behind your website project',
-    processIntro: 'Your website should build trust, show up on Google, and help clients feel confident reaching out. My process is built to support exactly that. Most projects run 30 to 60 days, and you get a schedule before work begins.',
+    audit: 'Free Preview',
+    ctaHref: '/free-preview',
+    blogService: 'Web Design',
+    testimonial: 'spencer',
+    h1: ['Website design you can', 'see before you pay'],
+    intro: 'I build your new website first. Within 24 hours you get a link to a working preview, and you only pay if you like it and want it live.',
+    compare: {
+      eyebrow: 'The difference',
+      title: ['A simpler way to', 'get a new website'],
+      usual: {
+        t: 'The usual way',
+        items: ['A deposit before you see a single page', 'Weeks of waiting for a first draft', 'Rounds of edits on a mockup', 'SEO treated as an add-on, if it happens at all'],
+      },
+      ours: {
+        t: 'The Porchlight way',
+        items: ['A free, working preview within 24 hours', 'You pay only if you want it to go live', 'Live within 24 hours of your yes', 'Built to show up on Google, with SEO work every month'],
+      },
+    },
+    monthly: {
+      eyebrow: 'Included every month',
+      title: ['Every site comes with', 'ongoing care'],
+      intro: 'Your website includes a monthly plan, so it keeps loading fast, staying secure and growing in Google search long after launch. Here is what that plan covers.',
+      cards: [
+        { icon: 'search', t: 'Built to be found', items: ['Two new blog posts every month, written around what your customers search for.', 'SEO strategy updates put in place for you as search changes.', 'Your business details kept consistent across online directories.'] },
+        { icon: 'shield', t: 'Kept online', items: ['Fast hosting on a global network, so pages load quickly on any phone.', 'A security certificate that renews on its own.', 'Uptime checks every 10 minutes, so I hear about an outage right away.'] },
+        { icon: 'mail', t: 'Leads that reach you', items: ['Spam and bot filtering on every form.', 'Each inquiry sent straight to your inbox.', 'A copy of every lead stored in a database and backed up monthly.'] },
+        { icon: 'edit', t: 'Kept up to date', items: ['Small edits handled for you, like new hours, a new phone number or an added service.', 'Domain renewals tracked so your web address never lapses.', 'DNS and email records managed, so your business email keeps working.'] },
+        { icon: 'chart', t: 'A clear monthly report', items: ['How many people visited and how many got in touch.', 'The searches people used to find you, pulled from Google Search Console.', 'Sent to your inbox, with no dashboard to learn.'] },
+        { icon: 'key', t: 'Yours to keep', items: ['Month to month, with no long-term contract.', 'If you ever leave, the website is transferred to you.', 'Your domain stays registered in your name.'] },
+      ],
+    },
+    stepsHead: { eyebrow: 'How it works', title: ['From request to', 'live site'] },
     steps: [
-      { t: 'Initial site audit', d: 'I review your current website the way a potential client sees it, to find what is helping and what is getting in the way of inquiries. That shows what to fix first.' },
-      { t: 'Service research', d: 'I look closely at your services, service areas, and what your clients need to know. You get a site plan that maps out the pages, content, and layout of your site before design starts.' },
-      { t: 'Website upgrade or new build', d: 'Whether you need a website redesign or a new build, I design a clean, fast, mobile-friendly site around how your clients search and hire, so it builds trust and makes reaching out easy.' },
-      { t: 'Sitewide SEO', d: 'Every page is set up with my SEO approach, which strengthens your presence in your area and helps clients find you on Google.' },
-      { t: 'Polish for inquiries', d: 'I refine navigation, messaging, and calls to action to remove friction. That includes clearer copy, better page flow, and simple forms. After launch, ongoing support is available if you want help keeping the site current.' },
+      { t: 'Request your preview', d: 'Choose one of four templates or ask for a custom design. The form only takes a few minutes.' },
+      { t: 'See it within 24 hours', d: 'You get a link to a working site, not a mockup. Custom previews include a set of key pages designed for your brand, along with a quote for the full build.' },
+      { t: 'Go live the next day', d: 'Say yes, and your site is live within 24 hours. If you already have a website, I handle the switch for you.' },
     ],
-    bio: {
-      title: 'Why local businesses choose Porchlight for web design',
-      text: 'I\'ve spent years planning, designing, and launching websites for local businesses, so I know how a good one comes together. Each site is built around how your clients search and hire: clean, professional layouts that load fast on phones, service pages set up to show up on Google, and a clear path from reading about you to reaching out. You get direct updates and a schedule from kickoff to launch.',
-      facts: [{ n: '200+', d: 'website launches and rebuilds' }, { n: '100%', d: 'new builds ranking on Google\'s first page' }, { n: '7+', d: 'years of hands-on experience' }],
+    facts: [
+      { n: '$0', d: 'to see your preview' },
+      { n: '24 hrs', d: 'to your preview link' },
+      { n: 'SEO', d: 'built into every page' },
+      { n: 'Monthly', d: 'plans, cancel anytime' },
+    ],
+    samples: {
+      eyebrow: 'Sample sites',
+      title: ['Concept sites', 'you can click through'],
+    },
+    designer: {
+      eyebrow: 'Your designer',
+      title: 'Meet the person building your site',
+      text: 'I\'m Johnny Wilson. Every Porchlight website is designed, written and built by me, from the free preview to launch day and the monthly updates that follow. When you want something changed, you tell me directly and I make the change myself.',
+      facts: [{ n: '100%', d: "of new sites made Google's first page" }, { n: '200+', d: 'sites built or upgraded' }, { n: '7+', d: 'years of experience' }],
     },
     pricing: {
-      title: 'Web design pricing',
-      paras: [
-        'Some sites need a light refresh, while others need a full redesign and new content. Pricing follows the size of the site, the number of service pages, and any design or technical needs, so you only pay for what your business will use.',
+      eyebrow: 'Pricing',
+      title: ['Simple pricing,', 'month to month'],
+      intro: 'One launch fee to build and publish your site, then a monthly plan that covers everything listed above.',
+      tiers: [
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of four proven designs, set up for your industry and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service', 'Your own photos added anytime you send them'] },
+        { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design made from scratch around your brand, sized to fit your business.', items: ['A one-of-a-kind design', 'As many services, offices and service areas as you need', 'Local SEO optimization for every service and area page', 'A preview of key pages first', 'Your quote arrives with the preview'] },
       ],
-      card: { title: 'How pricing works', steps: ['Free site audit of your current website', 'A plan sized to your services and service areas', 'A clear estimate and schedule before work begins'] },
+      note: 'Launch fees are paid once. Monthly plans can be canceled anytime.',
     },
-    testimonial: 'david',
-    faqTitle: 'Not sure what your website needs yet?',
+    faqTitle: 'Questions about getting a new website',
+    faqLede: ['Want to talk it through first? Call', 'and I\'ll answer anything I didn\'t cover here.'],
     faqs: [
-      { q: 'How long does a website project take?', a: 'It depends on the scope. A focused redesign can move quickly, while a larger site with several services and locations takes more planning and writing. Most projects wrap up within 30 to 60 days, and you get a schedule before work begins.' },
-      { q: 'Do I need a brand new site, or can I keep the one I have?', a: 'Often you can keep it. I look at your platform, page structure, design, and performance to see whether improving the current site makes sense. If rebuilding would work better, I\'ll explain why before recommending it.' },
-      { q: 'Can a better website help me show up on Google?', a: 'It can help. A well-structured website makes it easier for Google to understand your services, your location, and which searches you are relevant for. Clear service pages, simple navigation, fast load times, and accurate service-area details all support your <a href="/local-seo">local SEO</a>. Rankings depend on many factors, so I do not promise specific positions.' },
-      { q: 'What if I need new leads quickly?', a: 'I can launch the pages most likely to bring in inquiries first and finish the rest after. If you need visibility right away, we can also talk about whether <a href="/google-ads">Google Ads</a> makes sense while the site is completed.' },
+      { q: 'Do I really pay nothing until I see the preview?', a: 'Right. The preview is free. If you like it and want it live, you pay the launch fee and your monthly plan begins. If it isn\'t a fit, you don\'t owe anything.' },
+      { q: 'What is the difference between a template site and a custom site?', a: 'A template site starts from one of four designs already built for your industry, then gets your logo, colors, fonts and copy. A custom site is designed from scratch around your brand, on every page. Its preview covers your most important pages, and the quote covers the rest.' },
+      { q: 'I already have a website. Can you replace it?', a: 'Yes. Your domain carries over, and your old page addresses are redirected to the matching new pages, so visitors and Google land in the right place.' },
+      { q: 'Do I need to write the content or supply photos?', a: 'No. I write the copy, and you can ask for changes. If you have photos of your team or your work, send them over and I\'ll add them.' },
+      { q: 'Will my new website help me show up on Google?', a: 'Every site is built with search in mind: one focused page per service, fast load times and clean code. Your plan also adds two blog posts and SEO updates every month. For a deeper push in Google Maps and local results, see my <a href="/local-seo">local SEO</a> service.' },
+      { q: 'What happens if I cancel?', a: 'Plans run month to month. If you leave, I transfer the website to you, and your domain is always registered to you.' },
     ],
-    finalTitle: 'Ready for a website that works as hard as you do?',
-    finalText: 'If you want a website that builds trust, helps you get found, and turns visitors into inquiries, I can walk you through exactly what your project needs.',
-    blogService: 'Web Design',
-    faqLede: ['Not sure what your website needs? Call', 'and I\'ll help you sort it out.'],
+    finalTitle: 'Ready to see your new website?',
+    finalText: 'Request a free preview and you\'ll have a link to your site within 24 hours. You only pay if you want it live.',
   },
 };
 
@@ -265,12 +210,11 @@ export const areas = [
   {
     slug: 'heathrow-fl',
     city: 'Heathrow',
-    description: 'Porchlight Marketing is a marketing agency serving Heathrow, FL, with local SEO, Google Ads, and web design for businesses along the International Parkway corridor.',
+    description: 'Porchlight Marketing is a marketing agency serving Heathrow, FL, with local SEO and web design for businesses along the International Parkway corridor.',
     lede: 'Heathrow is right next door to my home base in Lake Mary, so I know how busy the International Parkway corridor gets. I help Heathrow businesses show up when nearby customers search, and make it easy for those customers to get in touch.',
     servicesTitle: 'Ways I can help Heathrow businesses get found',
     services: {
       'local-seo': 'Heathrow and Lake Mary searches often overlap on Google Maps. I make sure your profile, service pages, and reviews point clearly to Heathrow, so you stand out to the customers closest to you.',
-      'google-ads': 'Ads that target Heathrow and the surrounding Seminole County neighborhoods, so your budget goes toward people ready to call instead of searchers across the whole region.',
       'website-design': 'A polished, fast website that matches the professional feel of the area, with clear service pages and an easy way for Heathrow customers to reach you.',
     },
     testimonial: 'justin',
@@ -281,20 +225,19 @@ export const areas = [
       { t: 'Updates that go live', d: 'I make the changes, publish them, and keep an eye on your Google visibility afterward.' },
     ],
     ctaTitle: 'Ready to get started?',
-    ctaText: 'A free audit shows how your business currently appears when people in Heathrow search for your services, along with what I\'d recommend focusing on. If you prefer to meet in person, I\'m glad to sit down over coffee nearby.',
+    ctaText: 'A free preview shows what a new website could look like for your Heathrow business, with a working link in your inbox within 24 hours. If you prefer to meet in person, I\'m glad to sit down over coffee nearby.',
     aboutTitle: 'Based nearby in Lake Mary',
-    aboutText: 'Porchlight is based in Lake Mary, a short drive from Heathrow. I handle every project personally, so you always know who is doing the work and who to call with a question. I bring more than seven years of experience with websites, Google Ads, and local search to each one.',
+    aboutText: 'Porchlight is based in Lake Mary, a short drive from Heathrow. I handle every project personally, so you always know who is doing the work and who to call with a question. I bring more than seven years of experience with websites and local search to each one.',
     gbpHeading: 'Serving Heathrow from Lake Mary, FL',
   },
   {
     slug: 'longwood-fl',
     city: 'Longwood',
-    description: 'Looking for a marketing agency in Longwood, FL? Porchlight Marketing helps local businesses show up on Google with local SEO, Google Ads, and websites that bring in calls.',
+    description: 'Looking for a marketing agency in Longwood, FL? Porchlight Marketing helps local businesses show up on Google with local SEO and websites that bring in calls.',
     lede: 'From the shops in the historic district to the businesses along State Road 434, Longwood has plenty of local competition. I help Longwood businesses stand out on Google so more of the people searching nearby pick up the phone.',
     servicesTitle: 'Marketing services for Longwood',
     services: {
       'local-seo': "Searches in Longwood often pull in results from Altamonte Springs and Winter Springs too. I work on your Google Business Profile and pages so Longwood customers can tell you're right around the corner.",
-      'google-ads': 'Campaigns aimed at the people searching in and around Longwood, with ads written for the jobs you want most and tracking that shows which ones lead to calls.',
       'website-design': 'A clean, mobile-friendly site that explains what you do, names the parts of Longwood you serve, and gives visitors a simple way to contact you.',
     },
     testimonial: 'spencer',
@@ -302,23 +245,22 @@ export const areas = [
     steps: [
       { t: 'Free review', d: 'I look at your Google listing, your website, and the searches your Longwood customers are using, then walk you through the results.' },
       { t: 'Agree on the focus', d: 'We settle on the services, areas, and budget that make sense, and you get a written estimate before anything starts.' },
-      { t: 'Put it to work', d: "Your updates or campaign go live, and I follow your rankings and website traffic so we both know how it's going." },
+      { t: 'Put it to work', d: "Your updates go live, and I follow your rankings and website traffic so we both know how it's going." },
     ],
-    ctaTitle: 'Get your free audit',
-    ctaText: 'I\'ll review your website and Google presence and email you a clear summary of what I\'d prioritize first. If you\'d rather talk it through, let\'s set up a call or meet for coffee in Longwood.',
+    ctaTitle: 'See your new site first',
+    ctaText: 'I\'ll build a working preview of your new website and email you the link. If you\'d rather talk it through, let\'s set up a call or meet for coffee in Longwood.',
     aboutTitle: 'One point of contact',
-    aboutText: 'I work with Longwood businesses from Lake Mary, just up I-4. You deal with me directly on every part of the work, and I\'ve been designing websites, handling Google Ads, and helping businesses get found in local search for more than seven years.',
+    aboutText: 'I work with Longwood businesses from Lake Mary, just up I-4. You deal with me directly on every part of the work, and I\'ve been designing websites and helping businesses get found in local search for more than seven years.',
     gbpHeading: 'Helping Longwood businesses from Lake Mary, FL',
   },
   {
     slug: 'sanford-fl',
     city: 'Sanford',
-    description: 'Porchlight Marketing is a marketing agency for Sanford, FL businesses, offering local SEO, Google Ads, and web design to help customers across Seminole County find you.',
+    description: 'Porchlight Marketing is a marketing agency for Sanford, FL businesses, offering local SEO and web design to help customers across Seminole County find you.',
     lede: "From the shops and restaurants downtown to the service businesses along State Road 46, Sanford has a lot of companies competing for the same local customers. I help Sanford businesses show up when those customers search on Google and make it easy for them to get in touch.",
     servicesTitle: 'How I help Sanford businesses grow online',
     services: {
       'local-seo': 'Sanford customers search for everything from downtown restaurants to home services near the lake. I tune your Google profile and pages so you show up for the searches tied to your part of town.',
-      'google-ads': 'Targeted ads for Sanford and nearby towns like Lake Mary and DeBary, set up to focus your budget on the areas you actually serve.',
       'website-design': 'A website with real character and clear information, built so locals and newcomers alike can see what you offer and reach out quickly.',
     },
     testimonial: 'david',
@@ -326,23 +268,22 @@ export const areas = [
     steps: [
       { t: 'Start with an audit', d: 'I review how your business appears in Sanford searches and on your current site, then explain the biggest opportunities I see.' },
       { t: 'Map out the work', d: 'We decide which services and neighborhoods to focus on first, and I send a clear plan with pricing.' },
-      { t: 'Launch and follow up', d: 'I publish your updates or launch your ads, then check how your business is showing up so you can see what changed.' },
+      { t: 'Launch and follow up', d: 'I publish your updates, then check how your business is showing up so you can see what changed.' },
     ],
     ctaTitle: 'Start the conversation',
-    ctaText: 'Share a few details about your business or request a free audit, and I\'ll review where things stand and follow up with recommendations. For businesses near downtown Sanford, I\'m also available to meet in person.',
+    ctaText: 'Share a few details about your business and request a free preview of your new website. For businesses near downtown Sanford, I\'m also available to meet in person.',
     aboutTitle: 'Experience in local marketing',
-    aboutText: 'Over the past seven-plus years, I\'ve helped small businesses with web design, Google Ads, and local SEO. I work from Lake Mary, next door to Sanford, and I manage every client account myself, so the person you talk to is the person doing the work.',
+    aboutText: 'Over the past seven-plus years, I\'ve helped small businesses with web design and local SEO. I work from Lake Mary, next door to Sanford, and I manage every client account myself, so the person you talk to is the person doing the work.',
     gbpHeading: 'Working with Sanford businesses from Lake Mary, FL',
   },
   {
     slug: 'winter-springs-fl',
     city: 'Winter Springs',
-    description: 'Porchlight Marketing is a marketing agency helping Winter Springs, FL businesses with local SEO, Google Ads, and web design that make it easier for nearby customers to reach out.',
+    description: 'Porchlight Marketing is a marketing agency helping Winter Springs, FL businesses with local SEO and web design that make it easier for nearby customers to reach out.',
     lede: 'Between the Town Center on State Road 434 and the neighborhoods along the Cross Seminole Trail, Winter Springs residents have plenty of local choices. I help Winter Springs businesses show up clearly when those residents search.',
     servicesTitle: 'Local marketing for Winter Springs',
     services: {
       'local-seo': 'Winter Springs sits between Oviedo, Longwood, and Casselberry, so map results can get crowded. I help your listing and website make it clear that you serve Winter Springs.',
-      'google-ads': 'Google Ads focused on Winter Springs searches, with ad copy built around your best services and simple monthly reporting on the calls and form requests they bring in.',
       'website-design': 'A friendly, easy-to-use website that loads quickly on phones and walks Winter Springs customers straight to your phone number or contact form.',
     },
     testimonial: 'justin',
@@ -352,10 +293,10 @@ export const areas = [
       { t: 'Choose your priorities', d: 'You tell me what kind of work you want more of, and I lay out the services, timeline, and cost to get there.' },
       { t: 'Go live', d: 'I finish the work and publish it, then watch how your rankings and traffic respond in the weeks that follow.' },
     ],
-    ctaTitle: 'Find out where you stand',
-    ctaText: 'Your free audit covers how Winter Springs customers see your business online and which improvements would matter most. I\'ll send the results directly to your email, but if you prefer, we can discuss them on a call or over coffee near the Town Center.',
+    ctaTitle: 'See it before you decide',
+    ctaText: 'Your free preview shows how a new website would present your business to Winter Springs customers. I\'ll send the link directly to your email, but if you prefer, we can go over it on a call or over coffee near the Town Center.',
     aboutTitle: 'Hands-on from start to finish',
-    aboutText: 'I\'m based in Lake Mary, a couple of towns over from Winter Springs, and I take each project from the first conversation through the finished work. Over more than seven years, I\'ve built websites, run Google Ads campaigns, and helped businesses improve how they show up in local search.',
+    aboutText: 'I\'m based in Lake Mary, a couple of towns over from Winter Springs, and I take each project from the first conversation through the finished work. Over more than seven years, I\'ve built websites and helped businesses improve how they show up in local search.',
     gbpHeading: 'Serving Winter Springs from Lake Mary, FL',
   },
 ];

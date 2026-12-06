@@ -1,0 +1,48 @@
+---
+// The four template designs. Each card shows a live, scaled-down demo from the template site.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSchema } from '../data/schema';
+import { templateDesigns, templateDemoUrl } from '../data/site';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('templates');
+---
+<BaseLayout title={seo.title} description={seo.description} current="templates" schema={pageSchema('CollectionPage', '/templates', 'templates')}>
+  <div class="redesign">
+    <section class="hero hero--center">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Templates</span>
+          <h1>Four designs, <span class="grad-text">ready for your business</span></h1>
+          <p class="lede">Each design is shown here as a different kind of business. Whichever you pick gets tailored to your industry, with your logo, colors and copy, and it can be ready to view within 24 hours.</p>
+        </div>
+        <div class="tpl-grid">
+          {templateDesigns.map((t) => (
+            <article class="tpl-card">
+              <a class="tpl-shot" href={`/templates/${t.slug}`} aria-label={`View the ${t.name} design`} tabindex="-1">
+                <span class="frame-scale" data-scale-frame>
+                  <iframe src={templateDemoUrl(t)} title={`${t.name} template shown as ${t.sample}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                </span>
+              </a>
+              <div class="tpl-body">
+                <div>
+                  <p class="tpl-meta">Template {t.number}</p>
+                  <h2>{t.name}</h2>
+                </div>
+                <a class="btn btn-primary" href={`/templates/${t.slug}`}>View design <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="choices-note">Want something made only for you? <a class="text-link" href="/free-preview#custom">Request a custom site</a></p>
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    // Scale each 1440px-wide demo to fit its card.
+    (() => {
+      const fit = () => document.querySelectorAll('[data-scale-frame]').forEach((el) => el.style.setProperty('--s', String(el.clientWidth / 1440)));
+      fit(); addEventListener('resize', fit);
+    })();
+  </script>
+</BaseLayout>

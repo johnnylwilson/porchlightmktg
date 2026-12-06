@@ -4,7 +4,7 @@ import { missingFromDescription } from './seo';
 
 type Project = {
   title: string;
-  category: 'Local SEO' | 'Google Ads' | 'Web Design';
+  category: 'Local SEO' | 'Web Design';
   type?: 'Full site build' | 'Site upgrade';
   summary?: string;
   description?: string;
@@ -12,7 +12,6 @@ type Project = {
 
 // Fallback intro when a project has no `summary`. Kept plain so it never claims work that wasn't done.
 export function projectLede(p: Project) {
-  if (p.category === 'Google Ads') return `A Google Ads campaign for ${p.title}.`;
   return p.type === 'Site upgrade' ? `A site upgrade for ${p.title}.` : `A full website build for ${p.title}.`;
 }
 

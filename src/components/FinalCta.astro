@@ -1,5 +1,4 @@
 ---
-import PorchLight from './PorchLight.astro';
 import CtaPair from './CtaPair.astro';
 
 interface Props {
@@ -7,15 +6,17 @@ interface Props {
   text: string;
   audit?: string;
   auditHref?: string;
+  grad?: boolean;
 }
 
-const { title, text, audit = 'Free Audit', auditHref } = Astro.props;
+const { title, text, audit = 'Get my free preview', auditHref, grad = false } = Astro.props;
 ---
-<section class="evening on-dark final-cta lightbox">
-  <PorchLight w="900px" h="640px" />
+<section class="evening on-dark final-cta">
   <div class="wrap">
-    <h2>{title}</h2>
-    <p>{text}</p>
-    <CtaPair audit={audit} auditHref={auditHref} />
+    <div class="glass-box">
+      <h2 class:list={[{ hg: grad }]}>{title}</h2>
+      <p>{text}</p>
+      <CtaPair audit={audit} auditHref={auditHref} />
+    </div>
   </div>
 </section>

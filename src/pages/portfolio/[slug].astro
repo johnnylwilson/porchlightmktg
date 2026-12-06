@@ -39,7 +39,7 @@ const more = items
     <section class="article-hero project-hero">
       <div class="wrap">
         <a class="tag" href={`/${svc.slug}`} rel="tag">{d.category}</a>
-        <h1>{d.title}</h1>
+        <h1 class="hg">{d.title}</h1>
         <p class="lede">{seo.lede}</p>
         {(d.type || d.url || d.note || d.metric) && (
           <dl class="project-facts">

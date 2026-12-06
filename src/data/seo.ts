@@ -22,13 +22,21 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
     focus: 'Local SEO',
     description: 'Local SEO from Porchlight Marketing in Lake Mary, FL. Show up in Google Maps and local search, and turn that visibility into calls. Start with a free SEO audit.',
   },
-  'google-ads': {
-    focus: 'Google Ads',
-    description: 'Google Ads management from Porchlight Marketing in Lake Mary, FL. Reach people searching for your services now, with clear tracking. Get a free ads audit.',
-  },
   'website-design': {
-    focus: 'Web Design',
-    description: 'Web design for local businesses from Porchlight Marketing in Lake Mary, FL. Fast, mobile-friendly sites built to get you found and contacted. Free site audit.',
+    focus: 'Website Design',
+    description: 'Website design from Porchlight Marketing in Lake Mary, FL. See a free, working preview of your new site within 24 hours, and pay only if you want it live.',
+  },
+  'free-preview': {
+    focus: 'Free Website Preview',
+    description: 'Get a free website preview from Porchlight Marketing in Lake Mary, FL. Choose a template or request a custom design, and see your new site within 24 hours.',
+  },
+  templates: {
+    focus: 'Website Templates',
+    description: 'Browse four website templates from Porchlight Marketing in Lake Mary, FL. Pick a design, and get a free preview of your own site within 24 hours.',
+  },
+  'free-audit': {
+    focus: 'Free Website Audit',
+    description: 'Request a free website audit from Porchlight Marketing in Lake Mary, FL. Find out how your site and Google listing show up in local search, and what to fix first.',
   },
   about: {
     focus: 'About Us',
@@ -36,15 +44,15 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
   },
   contact: {
     focus: 'Contact Us',
-    description: 'Contact us at Porchlight Marketing in Lake Mary, FL. Call (407) 529-8737 or send a message to request a free audit for local SEO, Google Ads, or web design.',
+    description: 'Contact us at Porchlight Marketing in Lake Mary, FL. Call (407) 529-8737 or send a message about local SEO or a new website.',
   },
   portfolio: {
     focus: 'Marketing Portfolio',
-    description: 'See the marketing portfolio of Porchlight Marketing in Lake Mary, FL: local SEO projects, Google Ads campaigns, and websites built for local businesses.',
+    description: 'See the marketing portfolio of Porchlight Marketing in Lake Mary, FL: local SEO projects and websites built for local businesses.',
   },
   blog: {
     focus: 'Marketing Blog',
-    description: 'The Porchlight Marketing blog from Lake Mary, FL. Plain-language guides on local SEO, Google Ads, and websites built for local businesses.',
+    description: 'The Porchlight Marketing blog from Lake Mary, FL. Plain-language guides on local SEO and websites built for local businesses.',
   },
   'privacy-policy': {
     focus: 'Privacy Policy',
@@ -56,7 +64,7 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
   },
   'not-found': {
     focus: 'Page Not Found',
-    description: 'Page not found. Head back to Porchlight Marketing in Lake Mary, FL for local SEO, Google Ads, and web design for local businesses.',
+    description: 'Page not found. Head back to Porchlight Marketing in Lake Mary, FL for local SEO and web design for local businesses.',
   },
 };
 

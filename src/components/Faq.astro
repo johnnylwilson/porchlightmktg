@@ -8,15 +8,16 @@ interface Props {
   eyebrow?: string;
   // Intro line, split around the phone number: [before, after]
   lede?: [string, string];
+  grad?: boolean;
 }
 
-const { title, items, eyebrow, lede = ["Still have a question I didn't cover? Call", "and you'll get a straight answer."] } = Astro.props;
+const { title, items, eyebrow, grad = false, lede = ["Still have a question I didn't cover? Call", "and you'll get a straight answer."] } = Astro.props;
 ---
 <section class="section">
   <div class="wrap split">
     <div class="sticky-col">
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-      <h2>{title}</h2>
+      <h2 class:list={[{ hg: grad }]}>{title}</h2>
       <p class="lede">{lede[0]} <a href={`tel:${site.phoneHref}`}>{site.phone}</a> {lede[1]}</p>
     </div>
     <div class="faq">

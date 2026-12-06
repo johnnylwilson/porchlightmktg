@@ -1,14 +1,23 @@
 ---
-// The free audit button always travels with a Contact Me button.
+// The free preview button always travels with a Contact Me button.
+// note: a short line centered under the primary button (used in the homepage hero).
 interface Props {
   audit?: string;
   auditHref?: string;
   contactHref?: string;
+  note?: string;
 }
 
-const { audit = 'Free Audit', auditHref = '/contact#audit', contactHref = '/contact' } = Astro.props;
+const { audit = 'Free Preview', auditHref = '/free-preview', contactHref = '/contact', note } = Astro.props;
 ---
 <div class="cta-pair">
-  <a class="btn btn-primary" href={auditHref}>{audit}</a>
+  {note ? (
+    <div class="cta-stack">
+      <a class="btn btn-primary" href={auditHref}>{audit}</a>
+      <p class="reassure">{note}</p>
+    </div>
+  ) : (
+    <a class="btn btn-primary" href={auditHref}>{audit}</a>
+  )}
   <a class="btn btn-secondary" href={contactHref}>Contact Me</a>
 </div>

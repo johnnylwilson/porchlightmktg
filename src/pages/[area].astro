@@ -29,13 +29,13 @@ const cards = services.map((s) => ({ ...s, d: area.services[s.slug as keyof type
         <div class="hero-meta">
           {services.map((s) => <span><Icon name={s.icon} />{s.name}</span>)}
         </div>
-        <h1>Marketing for {area.city} businesses</h1>
+        <h1 class="hg">Marketing for {area.city} businesses</h1>
         <p class="lede">{area.lede}</p>
       </div>
       <div class="form-card" id="audit">
-        <h2>Request a free audit</h2>
+        <h2>Tell me about your business</h2>
         <p class="sub"><Icon name="clock" />Takes less than a minute</p>
-        <AuditForm id={`area-${area.slug}`} formName={`${area.city} page`} cta="Request my free audit" website={false} note={false} />
+        <AuditForm id={`area-${area.slug}`} formName={`${area.city} page`} cta="Send message" website={false} note={false} />
       </div>
     </div>
   </section>
@@ -43,7 +43,7 @@ const cards = services.map((s) => ({ ...s, d: area.services[s.slug as keyof type
   <section class="section section--boards">
     <div class="wrap">
       <SectionHead eyebrow="Services" title={area.servicesTitle} center />
-      <div class="grid-3">
+      <div class="grid-2">
         {cards.map((c) => (
           <a class="service-card" href={`/${c.slug}`}>
             <span class="icon"><Icon name={c.icon} /></span>
@@ -60,7 +60,7 @@ const cards = services.map((s) => ({ ...s, d: area.services[s.slug as keyof type
 
   <section class="section section--paper">
     <div class="wrap">
-      <SectionHead eyebrow="Process" title={area.processTitle} center />
+      <SectionHead eyebrow="Process" title={area.processTitle} center grad />
       <ol class="how">
         {area.steps.map((st) => <li><h3>{st.t}</h3><p>{st.d}</p></li>)}
       </ol>
@@ -79,7 +79,7 @@ const cards = services.map((s) => ({ ...s, d: area.services[s.slug as keyof type
     </div>
   </section>
 
-  <FinalCta title={area.ctaTitle} text={area.ctaText} />
+  <FinalCta title={area.ctaTitle} text={area.ctaText} grad />
 
   <GbpSection seoKey="home" heading={area.gbpHeading} />
 </BaseLayout>

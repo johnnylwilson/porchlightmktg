@@ -19,6 +19,41 @@
       "source": "/about-us",
       "destination": "/about",
       "statusCode": 301
+    },
+    {
+      "source": "/google-ads",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-much-should-a-local-business-spend-on-google-ads",
+      "destination": "/blogs",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-stop-low-quality-clicks-in-google-ads",
+      "destination": "/blogs",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/which-google-ads-numbers-matter-for-local-businesses",
+      "destination": "/blogs",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/orlando-roofing-group",
+      "destination": "/portfolio",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/panic-away",
+      "destination": "/portfolio",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/somatic-therapy-partners",
+      "destination": "/portfolio",
+      "statusCode": 301
     }
   ]
 }

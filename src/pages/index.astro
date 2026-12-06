@@ -1,109 +1,129 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { businessSchema, websiteSchema } from '../data/schema';
-import PorchLight from '../components/PorchLight.astro';
-import CtaPair from '../components/CtaPair.astro';
-import SectionHead from '../components/SectionHead.astro';
-import Icon from '../components/Icon.astro';
-import FinalCta from '../components/FinalCta.astro';
-import MapCard from '../components/MapCard.astro';
 import GbpSection from '../components/GbpSection.astro';
 import { site } from '../data/site';
 import { seoFor } from '../data/seo';
 
 const seo = seoFor('home');
-
-const serviceCards = [
-  { slug: 'local-seo', name: 'Local SEO', icon: 'pin', d: 'Make your business easier to find online, so nearby clients know who to call when they need what you do.' },
-  { slug: 'google-ads', name: 'Google Ads', icon: 'ad', d: 'Put your services in front of people who are searching right now, and start getting calls without waiting months.' },
-  { slug: 'website-design', name: 'Web Design', icon: 'layout', d: 'A professional website that builds trust, explains your services clearly, and makes it easy to get in touch.' },
-];
-
-const reasons = [
-  { icon: 'target', t: 'Precise', d: 'Your marketing is aimed at the exact services you want more of and the areas you want to work in.' },
-  { icon: 'shield', t: 'Credible', d: 'I turn your business into a strong, professional online presence that nearby clients can find.' },
-  { icon: 'pin', t: 'Local', d: 'Everything focuses on the cities where you operate and actually want to win more work.' },
-  { icon: 'chat', t: 'Plainspoken', d: 'You get clear explanations and honest reporting. No jargon, no big promises, and no surprises.' },
-];
 ---
 <BaseLayout title={seo.title} description={seo.description} current="home" schema={[businessSchema(), websiteSchema()]}>
-  <section class="hero hero--dark evening on-dark lightbox">
-    <PorchLight x="72%" w="820px" h="760px" />
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="hero-meta">
-          <span><Icon name="pin" />Local SEO</span>
-          <span><Icon name="ad" />Google Ads</span>
-          <span><Icon name="layout" />Web Design</span>
+  <div class="redesign">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-tags">
+            <span class="h-tag">Local SEO</span><span class="h-tag">Web Design</span>
+          </div>
+          <h1>Marketing for<br /><span class="grad-text">local businesses.</span></h1>
+          <p class="lede">{site.positioning}</p>
+          <div class="cta-pair">
+            <div class="cta-stack">
+              <a class="btn btn-primary" href="/free-preview">Free Preview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <p class="reassure">Within 24 hours.</p>
+            </div>
+            <a class="btn btn-secondary" href="/contact">Contact Me</a>
+          </div>
         </div>
-        <h1>Marketing for local businesses.</h1>
-        <p class="lede">{site.positioning}</p>
-        <CtaPair />
+        <div class="listing" role="img" aria-label="Illustration: a Google Maps style search where Your Business is the highlighted top result">
+          <div class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            service near me
+          </div>
+          <div class="map" aria-hidden="true">
+            <div class="block" style="left:5%;top:10%;width:26%;height:30%"></div>
+            <div class="block" style="left:44%;top:66%;width:18%;height:24%"></div>
+            <div class="water"></div>
+            <div class="pin" style="left:14%;top:60%"></div>
+            <div class="pin" style="left:68%;top:20%"></div>
+            <div class="pin" style="left:80%;top:50%"></div>
+            <div class="pin pin--you" style="left:46%;top:30%"></div>
+          </div>
+          <div class="result">
+            <div class="result-top"><b>Your Business</b><span class="h-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+            <p><span class="open">Open now</span> &middot; Lake Mary, FL</p>
+            <p>Local service business &middot; Serves nearby towns</p>
+          </div>
+          <div class="skeleton" aria-hidden="true"><i></i><i></i></div>
+        </div>
       </div>
-      <div class="hero-visual">
-        <MapCard />
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Services</span>
+          <h2>Get found, then get the call</h2>
+        </div>
+        <div class="cards3 cards2">
+          <article class="card">
+            <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+            <h3>Local SEO</h3>
+            <p>Make your business easier to find online, so nearby clients know exactly who to call.</p>
+            <a class="more" href="/local-seo">Learn more <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="card">
+            <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".5" fill="currentColor"/></svg></div>
+            <h3>Web Design</h3>
+            <p>A professional site that builds trust, explains your services clearly, and makes it easy to get in touch.</p>
+            <a class="more" href="/website-design">Learn more <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section--boards">
-    <div class="wrap">
-      <SectionHead eyebrow="Services" title="Three ways to help the right people find you" center />
-      <div class="grid-3">
-        {serviceCards.map((c) => (
-          <a class="service-card" href={`/${c.slug}`}>
-            <span class="icon"><Icon name={c.icon} /></span>
-            <h3>{c.name}</h3>
-            <p>{c.d}</p>
-            <span class="text-link">Learn more <span>&rarr;</span></span>
-          </a>
-        ))}
+    <section class="section">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <span class="eyebrow">Why Porchlight</span>
+          <h2>Marketing that keeps the focus <span class="grad-text">close to home</span></h2>
+          <p class="lede">No national playbooks, no jargon. Just steady, well-aimed work on the places and services that actually bring you business.</p>
+          <div class="cta-pair">
+            <a class="btn btn-primary" href="/free-preview">Free Preview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-secondary" href="/contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="h-values">
+          <div class="h-value"><div class="num">01</div><h3>Search-ready</h3><p>Pages built around the searches your customers make, so Google knows what you offer.</p></div>
+          <div class="h-value"><div class="num">02</div><h3>Local</h3><p>Everything is focused on the cities where you actually operate.</p></div>
+          <div class="h-value"><div class="num">03</div><h3>Commitment-free</h3><p>See your new site before you pay, then stay month to month with no contract.</p></div>
+          <div class="h-value"><div class="num">04</div><h3>Hands-off</h3><p>Hosting, updates and fresh blog posts handled for you, so you can run your business.</p></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <section class="section">
-    <div class="wrap split">
-      <div class="sticky-col">
-        <span class="eyebrow">Why Porchlight</span>
-        <h2>Marketing that keeps the focus close to home</h2>
-        <p class="lede">I put my time into the things that bring in work: showing up when people nearby search, and making it easy for them to reach you.</p>
-        <div class="cta-before"><CtaPair /></div>
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="portrait">
+          <img src="/images/johnny-wilson.jpg" alt="Johnny Wilson, founder of Porchlight Marketing" width="680" height="850" loading="lazy" decoding="async" />
+          <div class="cap"><span>Founder</span><b>Johnny Wilson</b></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">About</span>
+          <h2>You work with me, start to finish.</h2>
+          <p class="lede">I'm Johnny Wilson, founder of Porchlight. I have more than seven years of experience building websites and helping small businesses show up on Google, and I work directly with every client, from the first conversation on.</p>
+          <div class="facts">
+            <span class="h-tag">7+ years experience</span><span class="h-tag">Based in Lake Mary, FL</span><span class="h-tag">One point of contact</span>
+          </div>
+          <a class="text-link about-link" href="/about">More about me <span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
-      <div class="reason-list">
-        {reasons.map((r) => (
-          <div class="reason"><span class="icon"><Icon name={r.icon} /></span><div><h3>{r.t}</h3><p>{r.d}</p></div></div>
-        ))}
+    </section>
+
+    <section class="evening on-dark final-cta">
+      <div class="wrap">
+        <div class="glass-box">
+          <span class="eyebrow">Let's talk</span>
+          <h2>Ready to make a name <span class="grad-text">around town?</span></h2>
+          <p class="lede">Request a free preview, or let's grab a coffee and talk about what would move the needle for your business.</p>
+          <div class="cta-pair">
+            <a class="btn btn-primary" href="/free-preview">Get my free preview <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-secondary" href={`tel:${site.phoneHref}`}>Call {site.phone}</a>
+          </div>
+        </div>
       </div>
-      <div class="cta-after"><CtaPair /></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section--paper">
-    <div class="wrap">
-      <SectionHead title="Getting started is simple" intro="Most people hear about me from someone they trust. Here is what happens after you reach out." center />
-      <ol class="how">
-        <li><h3>Free audit</h3><p>I review your website, Google listing, and how you show up in local searches, then walk you through what I found.</p></li>
-        <li><h3>A plan for your business</h3><p>We agree on the services, areas, and kinds of work to focus on, and I send a clear scope and estimate.</p></li>
-        <li><h3>Do the work and measure it</h3><p>I publish the updates or launch your campaign, then track how you're showing up so you know what the work is doing.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap bio home-about">
-      <div class="home-about-photo"><img class="bio-photo" src="/images/johnny-wilson.jpg" alt="Johnny Wilson, founder of Porchlight Marketing" width="680" height="850" loading="lazy" decoding="async" /></div>
-      <div class="stack">
-        <span class="eyebrow">About me</span>
-        <h2>Johnny Wilson</h2>
-        <p>I'm Johnny Wilson, founder of Porchlight Marketing in Lake Mary. I've spent more than seven years building websites, managing Google Ads, and improving local search visibility for small businesses, and I work directly with every client from the first audit onward.</p>
-        <a class="text-link" href="/about">More about me <span>&rarr;</span></a>
-      </div>
-    </div>
-  </section>
-
-  <FinalCta title="Ready to make a name around town?" text="Request a free audit to see how your business shows up online and where there's room to improve. If you'd like to talk through your goals in person, let's meet for coffee." />
-
-  <GbpSection seoKey="home" />
+    <GbpSection seoKey="home" />
+  </div>
 </BaseLayout>

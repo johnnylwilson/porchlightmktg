@@ -1,0 +1,57 @@
+---
+// Where every "Free Preview" button lands: choose a template (on the template showcase) or request a custom site.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSchema } from '../data/schema';
+import Icon from '../components/Icon.astro';
+import PreviewForm from '../components/PreviewForm.astro';
+import { seoFor } from '../data/seo';
+
+const seo = seoFor('free-preview');
+---
+<BaseLayout title={seo.title} description={seo.description} current="free-preview" schema={pageSchema('ContactPage', '/free-preview', 'free-preview')}>
+  <div class="redesign">
+    <section class="hero hero--center">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Free preview</span>
+          <h1>See your new website <span class="grad-text">before you pay</span></h1>
+          <p class="lede">Choose how you'd like to start. Either way, your preview link arrives within 24 hours, and you only pay if you want the site live.</p>
+        </div>
+        <div class="choices">
+          <article class="choice">
+            <div class="icon"><Icon name="layout" /></div>
+            <h2>Start with a template</h2>
+            <p>Look through four finished designs and request a preview of the one you like. I set it up for your industry, add your branding and write your copy.</p>
+            <p class="choice-price"><b>$279</b> launch, then $279 per month</p>
+            <a class="btn btn-primary" href="/templates">Browse templates <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="choice">
+            <div class="icon"><Icon name="edit" /></div>
+            <h2>Request a custom site</h2>
+            <p>Tell me a little about your business below. I'll design a site around your brand and send a preview of its key pages, along with pricing for the complete build.</p>
+            <p class="choice-price"><b>From $679</b> launch, then $379 per month</p>
+            <a class="btn btn-secondary" href="#custom">Fill out the custom form <span class="arrow arrow--down" aria-hidden="true">&darr;</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="custom">
+      <div class="wrap form-layout">
+        <div class="form-intro">
+          <span class="eyebrow">Custom site</span>
+          <h2>Tell me about <span class="grad-text">your business</span></h2>
+          <p class="lede">A few details are all I need to start your design.</p>
+          <ol class="next-steps">
+            <li><b>I review your details</b><span>Your industry, your current site and the sites you like shape the design.</span></li>
+            <li><b>You get a preview and a quote</b><span>A link to a preview of your key pages, plus pricing for the whole site, within 24 hours.</span></li>
+            <li><b>You decide</b><span>Go ahead if you like it. If not, you don't owe anything.</span></li>
+          </ol>
+        </div>
+        <div class="form-panel">
+          <PreviewForm />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

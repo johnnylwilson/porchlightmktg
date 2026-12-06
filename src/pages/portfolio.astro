@@ -14,7 +14,6 @@ const items = await getCollection('portfolio', ({ data }) => !data.draft);
 // One section per service, in the same order as the menu.
 const groups = [
   { name: 'Local SEO', intro: 'Sites I have worked on to compete in map results and nearby searches.' },
-  { name: 'Google Ads', intro: 'Campaigns I have built and managed, with numbers from the account. Open a project to see the ad copy and keywords.' },
   { name: 'Web Design', intro: 'Websites I have designed and built around how clients search and reach out.' },
 ].map((g) => ({ ...g, items: items.filter((i) => i.data.category === g.name).sort((a, b) => a.data.order - b.data.order) }))
   .filter((g) => g.items.length);
@@ -24,15 +23,15 @@ const groups = [
     <PorchLight w="760px" h="520px" />
     <div class="wrap">
       <h1 class="eyebrow">Portfolio</h1>
-      <h2 class="display">A look at the work</h2>
-      <p class="lede">A sample of the local SEO, Google Ads, and web design projects I have built and managed.</p>
+      <h2 class="display hg">A look at the work</h2>
+      <p class="lede">A sample of the local SEO and web design projects I have built and managed.</p>
     </div>
   </section>
 
   {groups.map((g, i) => (
     <section class:list={['section', { 'section--after-hero': i === 0, 'section--paper': i === 1 }]}>
       <div class="wrap">
-        <SectionHead title={g.name} intro={g.intro} center />
+        <SectionHead title={g.name} intro={g.intro} center grad={i % 2 === 1} />
         <div class="work-grid">
           {g.items.map((item) => <WorkCard item={item} />)}
         </div>

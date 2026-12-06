@@ -8,7 +8,7 @@ import FinalCta from '../components/FinalCta.astro';
 import { seoFor } from '../data/seo';
 
 const seo = seoFor('blog');
-const serviceOrder = ['Local SEO', 'Google Ads', 'Web Design'];
+const serviceOrder = ['Local SEO', 'Web Design'];
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => serviceOrder.indexOf(a.data.service) - serviceOrder.indexOf(b.data.service) || a.data.order - b.data.order,
 );
@@ -18,8 +18,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     <PorchLight w="760px" h="520px" />
     <div class="wrap">
       <h1 class="eyebrow">The Porchlight blog</h1>
-      <h2 class="display">Straight answers for local businesses</h2>
-      <p class="lede">Plain-language guides on getting found on Google, running ads that bring in calls, and building a website people trust.</p>
+      <h2 class="display hg">Straight answers for local businesses</h2>
+      <p class="lede">Plain-language guides on getting found on Google, earning more calls from nearby customers, and building a website people trust.</p>
     </div>
   </section>
 
@@ -31,5 +31,5 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     </div>
   </section>
 
-  <FinalCta title="Have a question these posts didn't answer?" text="Reach out and ask, or start with a free audit for answers specific to your business." />
+  <FinalCta title="Have a question these posts didn't answer?" text="Reach out and ask, or request a free preview to see what a new website could do for your business." />
 </BaseLayout>

@@ -5,19 +5,20 @@ import { site } from '../data/site';
 import { pageSeo, LOCATION } from '../data/seo';
 
 interface Props {
-  // Key from src/data/seo.ts: home, local-seo, google-ads, or website-design
+  // Key from src/data/seo.ts: home, local-seo, or website-design
   seoKey: string;
   // Optional custom heading, used on the city pages
   heading?: string;
+  grad?: boolean;
 }
 
-const { seoKey, heading: custom } = Astro.props;
+const { seoKey, heading: custom, grad = false } = Astro.props;
 const heading = custom ?? `${pageSeo[seoKey].focus} in ${LOCATION}`;
 ---
 <section class="section gbp" aria-labelledby="gbp-heading">
   <div class="wrap location">
     <div class="stack">
-      <h2 id="gbp-heading"><a class="h-link" href="/contact">{heading}</a></h2>
+      <h2 id="gbp-heading" class:list={[{ hg: grad }]}><a class="h-link" href="/contact">{heading}</a></h2>
       <dl class="gbp-facts">
         <div><dt>Hours</dt><dd>{site.hours}</dd></div>
       </dl>

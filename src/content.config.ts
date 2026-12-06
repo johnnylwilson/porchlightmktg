@@ -8,7 +8,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     // Which service the post supports. Decides its tag, related posts, and closing call to action.
-    service: z.enum(['Local SEO', 'Google Ads', 'Web Design']),
+    service: z.enum(['Local SEO', 'Web Design']),
     // Sort order within its service (1 shows first).
     order: z.number().default(99),
     // Short summary shown on blog cards.
@@ -35,7 +35,7 @@ const portfolio = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
   schema: z.object({
     title: z.string(),
-    category: z.enum(['Local SEO', 'Google Ads', 'Web Design']),
+    category: z.enum(['Local SEO', 'Web Design']),
     // Website projects only: a full build or an upgrade of an existing site. Changes the page wording.
     type: z.enum(['Full site build', 'Site upgrade']).optional(),
     // Sort order within its category (1 shows first).
