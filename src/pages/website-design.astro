@@ -9,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import PostCard from '../components/PostCard.astro';
 import GbpSection from '../components/GbpSection.astro';
+import WorkCard from '../components/WorkCard.astro';
 import { servicePages, sampleSites } from '../data/site';
 import { seoFor } from '../data/seo';
 
@@ -16,6 +17,7 @@ const s = servicePages['website-design'];
 const seo = seoFor('website-design');
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.service === s.blogService)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const hero = sampleSites[0];
+const work = (await getCollection('portfolio', ({ data }) => !data.draft && data.category === s.name)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
 <BaseLayout title={seo.title} description={seo.description} current="website-design" schema={serviceSchemas('website-design')}>
   <div class="redesign">
@@ -159,15 +161,25 @@ const hero = sampleSites[0];
 
     <FinalCta title={s.finalTitle} text={s.finalText} auditHref={s.ctaHref} grad />
 
+    {work.length > 0 && (
+      <section class="section" id="portfolio">
+        <div class="wrap">
+          <div class="sec-head"><h2>{s.name} portfolio</h2></div>
+          <div class="work-grid">{work.map((item) => <WorkCard item={item} />)}</div>
+          <p class="work-all"><a class="text-link" href="/portfolio">See the full portfolio <span>&rarr;</span></a></p>
+        </div>
+      </section>
+    )}
+
     {posts.length > 0 && (
       <section class="section">
         <div class="wrap">
-          <div class="sec-head"><h2>More on web design</h2></div>
+          <div class="sec-head"><h2 class="hg">More on web design</h2></div>
           <div class="post-grid">{posts.map((p) => <PostCard post={p} />)}</div>
         </div>
       </section>
     )}
 
-    <GbpSection seoKey="website-design" grad />
+    <GbpSection seoKey="website-design" />
   </div>
 </BaseLayout>
