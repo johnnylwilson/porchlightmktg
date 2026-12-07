@@ -1,5 +1,6 @@
 ---
 // The four template designs. Each card shows a live, scaled-down demo from the template site.
+// noindex: a page for people already choosing a design, not a search landing page (like /templates/[slug]).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { pageSchema } from '../data/schema';
 import { templateDesigns, templateDemoUrl } from '../data/site';
@@ -7,7 +8,7 @@ import { seoFor } from '../data/seo';
 
 const seo = seoFor('templates');
 ---
-<BaseLayout title={seo.title} description={seo.description} current="templates" schema={pageSchema('CollectionPage', '/templates', 'templates')}>
+<BaseLayout title={seo.title} description={seo.description} current="templates" schema={pageSchema('CollectionPage', '/templates', 'templates')} noindex>
   <div class="redesign">
     <section class="hero hero--center">
       <div class="wrap">
