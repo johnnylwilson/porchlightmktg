@@ -182,7 +182,7 @@ export const servicePages: Record<string, any> = {
     pricing: {
       eyebrow: 'Pricing',
       title: ['Simple pricing,', 'month to month'],
-      intro: 'One launch fee to build and publish your site, then a monthly plan that covers everything listed above.',
+      intro: 'One launch fee to build and publish your site, then a monthly plan that covers everything in your ongoing care plan.',
       tiers: [
         { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of four proven designs, set up for your industry and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service', 'Your own photos added anytime you send them'] },
         { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design made from scratch around your brand, sized to fit your business.', items: ['A one-of-a-kind design', 'As many services, offices and service areas as you need', 'Local SEO optimization for every service and area page', 'A preview of key pages first', 'Your quote arrives with the preview'] },
