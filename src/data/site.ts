@@ -24,13 +24,170 @@ export const services = [
   { slug: 'website-design', name: 'Web Design', short: 'A new website you can see before you pay.', icon: 'layout' },
 ];
 
+// Industry pages under /website-design/<slug>. Each shows the four designs set up for that trade
+// (live demos on the template showcase) with copy written for that trade only.
+const showcase = (industry: string, design: string) => `https://templates.porchlightmktg.com/${industry}/${design}/site/`;
+// Each design × trade also has its own subdomain (e.g. around-town-landscaping.porchlightmktg.com) for "Open full screen".
+const fullSite = (industry: string, design: string) => `https://${design}-${industry}.porchlightmktg.com/`;
+// Template numbers and names, in order, for the preview pages and their request forms.
+export const designMeta: Record<string, { number: number; name: string }> = {
+  'around-town': { number: 1, name: 'Around Town' },
+  'open-door': { number: 2, name: 'Open Door' },
+  'on-call': { number: 3, name: 'On Call' },
+  'close-to-home': { number: 4, name: 'Close to Home' },
+};
+export const industries = [
+  { slug: 'roofing', nav: 'Roofing' },
+  { slug: 'landscaping', nav: 'Landscaping' },
+];
+export const industryPages: Record<string, any> = {
+  roofing: {
+    key: 'roofing-websites',
+    gbpHeading: 'Websites for roofers in Lake Mary',
+    path: '/website-design/roofing',
+    trade: 'Roofing',
+    h1: ['Websites for', 'roofing companies'],
+    intro: 'Homeowners start searching for a roofer right after a storm or a ceiling stain. I build roofing websites set up to show up in those searches and turn them into calls, and I\'ll send you a free, working preview of yours within a day of your request.',
+    edge: {
+      title: ['A preview first,', 'and SEO from the start'],
+      cards: [
+        { icon: 'clock', t: 'Your roofing site, free, within 24 hours', d: 'Tell me about your roofing company and I\'ll build a working version of your site, set up with your services and towns, and send you the link. There\'s no deposit and nothing to sign. You pay only if you click through it and want it live.' },
+        { icon: 'search', t: 'SEO built in, and kept up every month', d: 'Each roofing service and town gets its own page, with the titles, schema and content Google reads. After launch, your plan adds two posts a month on roofing topics homeowners search for, plus SEO updates as search changes.' },
+      ],
+      facts: [
+        { n: '$0', d: 'to see your roofing site' },
+        { n: '24 hrs', d: 'from request to preview link' },
+        { n: 'Google', d: 'ready from launch day' },
+        { n: 'Monthly', d: 'no long-term contract' },
+      ],
+    },
+    needs: {
+      eyebrow: 'What it includes',
+      title: ['What a roofing website', 'needs to do'],
+      lede: 'Every roofing site I build starts with these pieces, because they are what homeowners and Google look for first.',
+      cards: [
+        { icon: 'layers', t: 'A page for each roofing service', d: 'Roof repair, roof replacement and roof inspections each get a page of their own, so a search for one of them lands on the page that answers it.' },
+        { icon: 'map', t: 'Pages for the towns you cover', d: 'Service area pages for the cities around your office help you come up when a homeowner searches by town.' },
+        { icon: 'star', t: 'Proof a homeowner can check', d: 'Your Google reviews, your license number and photos from your own jobs, placed where people decide whether to call.' },
+        { icon: 'phone', t: 'Easy to reach from a phone', d: 'Call buttons throughout the page and a short request form, so someone dealing with a leak can reach you in a tap or two.' },
+        { icon: 'chat', t: 'Answers for storm season', d: 'Plain answers to what people ask after bad weather, like what to do about an active leak and when a repair is enough.' },
+        { icon: 'search', t: 'Set up for Google from day one', d: 'Fast pages, clean code and RoofingContractor schema that tells Google what you do and where your offices are.' },
+      ],
+    },
+    designs: {
+      eyebrow: 'Four designs',
+      title: ['Four designs,', 'set up for roofers'],
+      items: [
+        { name: 'Around Town Roofing', template: 'around-town', url: showcase('roofing', 'around-town'), full: fullSite('roofing', 'around-town'), img: '/images/samples/roofing-around-town.webp', w: 784, h: 4836 },
+        { name: 'Open Door Roofing', template: 'open-door', url: showcase('roofing', 'open-door'), full: fullSite('roofing', 'open-door'), img: '/images/samples/roofing-open-door.webp', w: 784, h: 5166 },
+        { name: 'On Call Roofing', template: 'on-call', url: showcase('roofing', 'on-call'), full: fullSite('roofing', 'on-call'), img: '/images/samples/roofing-on-call.webp', w: 784, h: 5297 },
+        { name: 'Close to Home Roofing', template: 'close-to-home', url: showcase('roofing', 'close-to-home'), full: fullSite('roofing', 'close-to-home'), img: '/images/samples/roofing-close-to-home.webp', w: 784, h: 4863 },
+      ],
+    },
+    pricing: {
+      title: ['Pricing for', 'roofing websites'],
+      lede: 'Roofers get the same two plans as every Porchlight client. A template site uses one of the designs above, and a custom site fits a larger roofing operation.',
+      tiers: [
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of the four roofing designs, with your logo, colors, services and towns.' },
+        { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design made around your brand, with room for every roofing service, office and town you cover.' },
+      ],
+    },
+    designer: {
+      title: 'Who builds your roofing website',
+      text: 'I\'m Johnny Wilson, a web designer based in Lake Mary. I design, write and build each roofing site myself, then look after it every month, so you always know exactly who to call when something needs to change.',
+      facts: [{ n: '100%', d: 'of new sites landed on page one' }, { n: '200+', d: 'sites built or upgraded' }, { n: '7+', d: 'years of experience' }],
+    },
+    faqTitle: 'Questions roofers ask about their website',
+    faqLede: ['Have a question about your own roofing business? Call', 'and I\'ll talk it through with you.'],
+    faqs: [
+      { q: 'Can the site show my roofing license number?', a: 'Yes. Your license number goes in the footer of every page. Homeowners often check it before they call, so it can also sit near your reviews.' },
+      { q: 'Will you write the pages about roof repair, replacement and inspections?', a: 'Yes. I write each service page from what you tell me about how you work, the materials you install and the towns you cover. You read everything before launch, and I change anything that doesn\'t sound like you.' },
+      { q: 'Can I use photos of my own roofing jobs?', a: 'Please do. The previews use stock photos, and once you send pictures of your crew and finished roofs, I swap them in. Real job photos tell a homeowner far more than stock images can.' },
+      { q: 'I offer more than three roofing services. Which plan fits?', a: 'The template site covers up to three services, three service areas and two offices. If you also handle gutters, commercial roofs or tile and metal installs as separate services, a custom site gives each one its own page.' },
+      { q: 'How do my Google reviews get on the site?', a: 'I add reviews from your Google Business Profile, showing the reviewer\'s name, star rating and what they wrote. When new ones come in, I can add them as one of the small edits your plan includes.' },
+      { q: 'Will a new website get my roofing company into the map results?', a: 'The website helps, but the map results lean mostly on your Google Business Profile, your reviews and how close the searcher is. The site backs that up with clear service and town pages, and turns the people who find you into calls.' },
+    ],
+    finalTitle: 'Want to see your roofing website first?',
+    finalText: 'Pick one of the four designs or ask for a custom one, and I\'ll send you a link to a working version of your site. You decide after you\'ve clicked through it.',
+  },  landscaping: {
+    key: 'landscaping-websites',
+    gbpHeading: 'Websites for landscapers in Lake Mary',
+    path: '/website-design/landscaping',
+    trade: 'Landscaping',
+    h1: ['Websites for', 'landscaping companies'],
+    intro: 'People search for yard help as soon as the lawn or beds start to slip. I build landscaping websites designed to rank for those searches, and you can click through a free preview of yours within 24 hours.',
+    edge: {
+      title: ['See it working,', 'then get found on Google'],
+      cards: [
+        { icon: 'clock', t: 'A free landscaping site to click through', d: 'Send me the services you offer and the neighborhoods you mow, and by tomorrow you\'ll have a working landscaping site with those details filled in, ready to click through. It costs nothing to look, and you only pay to launch it if you want it.' },
+        { icon: 'search', t: 'Pages Google can match to real searches', d: 'Lawn care, landscape design and irrigation each get a focused page, and so does every town on your route. Your monthly plan keeps building on that with fresh posts about yard questions people ask and SEO updates when search changes.' },
+      ],
+      facts: [
+        { n: '$0', d: 'to see your landscaping site' },
+        { n: '1 day', d: 'to your preview link' },
+        { n: 'SEO', d: 'search engine optimized' },
+        { n: 'No contract', d: 'cancel any month' },
+      ],
+    },
+    needs: {
+      eyebrow: 'What it includes',
+      title: ['What a landscaping website', 'should cover'],
+      lede: 'These are the parts I put on every landscaping site, because they answer what a homeowner wants to know before choosing a crew.',
+      cards: [
+        { icon: 'layers', t: 'Each service on its own page', d: 'Lawn care and mowing, landscape design and irrigation repair are separate searches, so each one gets a page written for the people looking for it.' },
+        { icon: 'map', t: 'The neighborhoods on your route', d: 'A page for each town you work in helps you show up when someone searches for yard help close to home.' },
+        { icon: 'star', t: 'Photos of yards you take care of', d: 'Before and after shots of real lawns and beds, next to your Google reviews, show the quality of your work better than any description.' },
+        { icon: 'phone', t: 'A quick way to ask for a quote', d: 'A short form for the property address and what they want done, with a call button close by for anyone who would rather talk.' },
+        { icon: 'chat', t: 'Answers to yard questions', d: 'Plain explanations of things like thin grass under trees, watering schedules and Florida-friendly plants, which also give Google more reasons to show your site.' },
+        { icon: 'search', t: 'Built to be read by Google', d: 'Quick-loading pages, clean code and business schema that spells out your services, your service area and your office locations.' },
+      ],
+    },
+    designs: {
+      eyebrow: 'Four designs',
+      title: ['Four designs,', 'set up for landscapers'],
+      items: [
+        { name: 'Around Town Landscaping', template: 'around-town', url: showcase('landscaping', 'around-town'), full: fullSite('landscaping', 'around-town'), img: '/images/samples/landscaping-around-town.webp', w: 784, h: 4869 },
+        { name: 'Open Door Landscaping', template: 'open-door', url: showcase('landscaping', 'open-door'), full: fullSite('landscaping', 'open-door'), img: '/images/samples/landscaping-open-door.webp', w: 784, h: 5209 },
+        { name: 'On Call Landscaping', template: 'on-call', url: showcase('landscaping', 'on-call'), full: fullSite('landscaping', 'on-call'), img: '/images/samples/landscaping-on-call.webp', w: 784, h: 5313 },
+        { name: 'Close to Home Landscaping', template: 'close-to-home', url: showcase('landscaping', 'close-to-home'), full: fullSite('landscaping', 'close-to-home'), img: '/images/samples/landscaping-close-to-home.webp', w: 784, h: 4832 },
+      ],
+    },
+    pricing: {
+      title: ['Pricing for', 'landscaping websites'],
+      lede: 'Landscapers choose between the same two plans I offer everyone. Start from one of the four designs above, or go custom if your company runs a long list of services or several crews.',
+      tiers: [
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'Your pick of the four landscaping designs, filled in with your brand, services and neighborhoods.' },
+        { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'An original design for your landscaping brand, with a page for every service and town you want listed.' },
+      ],
+    },
+    designer: {
+      title: 'Who builds your landscaping website',
+      text: 'My name is Johnny Wilson, and I run Porchlight from Lake Mary. Your landscaping site is designed, written and launched by me, and I keep it running each month afterward. You deal with one person from the first preview on.',
+      facts: [{ n: '100%', d: 'of new sites ranked on Google page one' }, { n: '200+', d: 'websites built or improved' }, { n: '7+', d: 'years doing this work' }],
+    },
+    faqTitle: 'Questions landscapers ask about their website',
+    faqLede: ['Want to talk through your landscaping business? Call', 'and we can go over it together.'],
+    faqs: [
+      { q: 'Can the site show before and after photos of my yards?', a: 'Yes, and they are one of the best things you can add. Send me photos from your phone and I will place them on your service pages, so people see lawns and beds you have actually worked on.' },
+      { q: 'I offer lawn care, design, irrigation and more. Which plan fits?', a: 'A template site fits most crews: up to three services, a few towns and a couple of offices. Sod installation, tree trimming or hardscaping offered on top of that fit better on a custom build, where every one of them can have its own page.' },
+      { q: 'Will you write about my services, or do I have to?', a: 'I write it. You tell me how you work, which grasses and plants you deal with and where your crews go, and I turn that into the pages. You review all of it before the site goes live.' },
+      { q: 'Can the site take requests for quotes?', a: 'Yes. The request form asks for the address and what the customer needs, and each request goes straight to your inbox with spam filtered out.' },
+      { q: 'Can I change my services when the season changes?', a: 'Yes. Updating a service, your hours or a seasonal note is one of the small edits included in your monthly plan. Just send me what you want changed.' },
+      { q: 'Does my website affect where I show up on Google Maps?', a: 'It plays a part, but the map pack leans hardest on three things: the Google profile for your business, how many good reviews you have, and where the person searching is standing. A clear website with service and town pages supports that profile and gives people a reason to call once they find you.' },
+    ],
+    finalTitle: 'Ready to click through your landscaping site?',
+    finalText: 'Choose a design or ask for something custom, and within 24 hours your own landscaping site will be ready to open and explore. Decide once you have seen it.',
+  },
+
+};
+
 // Template designs shown on /templates. Each design is demoed as a different industry on the template site;
 // a client's site uses the design with their own industry, branding and copy.
 export const templateDesigns = [
-  { slug: 'around-town', number: 1, name: 'Around Town', industry: 'Roofing', sample: 'a roofing company', industrySlug: 'roofing' },
-  { slug: 'open-door', number: 2, name: 'Open Door', industry: 'Landscaping', sample: 'a landscaping company', industrySlug: 'landscaping' },
-  { slug: 'on-call', number: 3, name: 'On Call', industry: 'Pool', sample: 'a pool company', industrySlug: 'pool' },
-  { slug: 'close-to-home', number: 4, name: 'Close to Home', industry: 'Home inspection', sample: 'a home inspection company', industrySlug: 'home-inspectors' },
+  { slug: 'around-town', number: 1, name: 'Around Town', industry: 'Roofing', sample: 'a roofing company', industrySlug: 'roofing', full: 'https://around-town-roofing.porchlightmktg.com/' },
+  { slug: 'open-door', number: 2, name: 'Open Door', industry: 'Landscaping', sample: 'a landscaping company', industrySlug: 'landscaping', full: 'https://open-door-landscaping.porchlightmktg.com/' },
+  { slug: 'on-call', number: 3, name: 'On Call', industry: 'Pool', sample: 'a pool company', industrySlug: 'pool', full: 'https://on-call-pools.porchlightmktg.com/' },
+  { slug: 'close-to-home', number: 4, name: 'Close to Home', industry: 'Home inspection', sample: 'a home inspection company', industrySlug: 'home-inspectors', full: 'https://close-to-home-inspectors.porchlightmktg.com/' },
 ];
 // Sample sites on the web design page: three templates published as live demos on their own subdomains.
 // img is a full-length homepage screenshot (784px wide) used for the hover-to-scroll preview.

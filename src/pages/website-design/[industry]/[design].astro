@@ -1,0 +1,51 @@
+---
+// One design shown as one trade (e.g. /website-design/landscaping/around-town): the request form on the left,
+// the live demo on the right. "All templates" returns to the trade's page; "Open full screen" opens the
+// design's own subdomain. Kept out of search results.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TemplateForms from '../../../components/TemplateForms.astro';
+import { industries, industryPages, designMeta } from '../../../data/site';
+
+export async function getStaticPaths() {
+  return industries.flatMap((i) =>
+    industryPages[i.slug].designs.items.map((x: { template: string }) => ({
+      params: { industry: i.slug, design: x.template },
+      props: { slug: i.slug, template: x.template },
+    })),
+  );
+}
+
+const { slug, template } = Astro.props;
+const p = industryPages[slug];
+const x = p.designs.items.find((d: { template: string }) => d.template === template);
+const t = designMeta[template];
+const title = `${x.name} Website Preview | Porchlight Marketing`;
+const description = `Preview the ${t.name} design set up for ${p.trade.toLowerCase()} companies, and request a free preview of your own site from Porchlight Marketing in Lake Mary, FL.`;
+---
+<BaseLayout title={title} description={description} current={p.key} noindex>
+  <section class="tpl-app">
+    <aside class="tpl-panel">
+      <div class="tpl-panel-head">
+        <a class="tpl-back" href={`${p.path}#designs`}>&larr; All templates</a>
+        <p class="tpl-meta">Template {t.number} &middot; {t.name}</p>
+        <h1>Get your <span class="grad-text">free preview</span></h1>
+        <p class="tpl-intro">See your own {p.trade.toLowerCase()} business in {t.name}: your name, your services, built for you at no cost and in your inbox within 24 hours.</p>
+      </div>
+      <TemplateForms template={{ name: t.name, number: t.number }} industry={p.trade} />
+    </aside>
+    <div class="tpl-demo">
+      <div class="browser browser--live">
+        <div class="browser-bar"><i></i><i></i><i></i><span>{x.name} &middot; demo site</span><a class="browser-open" href={x.full} target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></div>
+        <span class="frame-scale" data-scale-frame>
+          <iframe src={x.url} title={`Live demo of ${x.name}, the ${t.name} design set up for a ${p.trade.toLowerCase()} company`}></iframe>
+        </span>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const fit = () => document.querySelectorAll('[data-scale-frame]').forEach((el) => el.style.setProperty('--s', String(el.clientWidth / 1440)));
+      fit(); addEventListener('resize', fit);
+    })();
+  </script>
+</BaseLayout>

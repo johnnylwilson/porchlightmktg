@@ -6,11 +6,13 @@ import { site } from '../data/site';
 
 interface Props {
   template: { name: string; number: number };
+  // Set on the industry preview pages, so the request says which trade the design was shown for
+  industry?: string;
 }
 
-const { template } = Astro.props;
+const { template, industry } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || site.formEndpoint;
-const label = `Template ${template.number}, ${template.name}`;
+const label = `Template ${template.number}, ${template.name}${industry ? ` (${industry})` : ''}`;
 const forms = [
   { key: 'yes', answer: 'Has a site' },
   { key: 'no', answer: 'No site yet' },

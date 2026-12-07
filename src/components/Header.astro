@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site, services } from '../data/site';
+import { site, services, industries, industryPages } from '../data/site';
 
 interface Props {
   current?: string;
@@ -23,9 +23,22 @@ const here = (key: string) => (current === key ? 'page' : undefined);
             ))}
           </ul>
         </li>
+        <li class="has-dropdown">
+          <button type="button" aria-expanded="false" aria-haspopup="true" class="dd-toggle">Industries <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"></path></svg></button>
+          <ul class="dropdown dropdown--plain">
+            {industries.map((i) => (
+              <li><a href={industryPages[i.slug].path} aria-current={here(industryPages[i.slug].key)}>{i.nav}</a></li>
+            ))}
+          </ul>
+        </li>
         <li><a href="/about" aria-current={here('about')}>About</a></li>
-        <li><a href="/portfolio" aria-current={here('portfolio')}>Portfolio</a></li>
-        <li><a href="/blogs" aria-current={here('blog')}>Blog</a></li>
+        <li class="has-dropdown">
+          <button type="button" aria-expanded="false" aria-haspopup="true" class="dd-toggle">Resources <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"></path></svg></button>
+          <ul class="dropdown dropdown--plain">
+            <li><a href="/portfolio" aria-current={here('portfolio')}>Portfolio</a></li>
+            <li><a href="/blogs" aria-current={here('blog')}>Blog</a></li>
+          </ul>
+        </li>
         <li><a href="/contact" aria-current={here('contact')}>Contact</a></li>
       </ul>
       <div class="header-actions">
@@ -40,6 +53,9 @@ const here = (key: string) => (current === key ? 'page' : undefined);
         <li><a class="m-link" href="/">Home</a></li>
         {services.map((s) => (
           <li><a class="m-link m-sub" href={`/${s.slug}`}>{s.name}</a></li>
+        ))}
+        {industries.map((i) => (
+          <li><a class="m-link m-sub" href={industryPages[i.slug].path}>{i.nav} websites</a></li>
         ))}
         <li><a class="m-link" href="/about">About</a></li>
         <li><a class="m-link" href="/portfolio">Portfolio</a></li>

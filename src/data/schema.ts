@@ -1,6 +1,6 @@
 // JSON-LD structured data (schema.org). Pages pass these to BaseLayout's `schema` prop,
 // which prints them in the <head>. Test any page at https://search.google.com/test/rich-results
-import { site, servicePages, areas } from './site';
+import { site, servicePages, areas, industryPages } from './site';
 import { pageSeo } from './seo';
 
 export const SITE_URL = 'https://www.porchlightmktg.com';
@@ -198,6 +198,41 @@ export function areaSchema(area: { slug: string; city: string; description: stri
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: `Marketing in ${area.city}, FL`, path: `/${area.slug}` },
+    ]),
+  ];
+}
+
+// Industry pages (/website-design/<trade>): a Service aimed at that trade, part of the web design service,
+// plus its FAQs and the Home > Web Design > page trail.
+export function industrySchemas(slug: string) {
+  const p = industryPages[slug];
+  const seo = pageSeo[p.key];
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url(p.path)}#service`,
+      name: seo.focus,
+      serviceType: 'Web Design',
+      description: seo.description,
+      url: url(p.path),
+      provider: { '@id': BUSINESS_ID },
+      audience: { '@type': 'BusinessAudience', name: `${p.trade} companies` },
+      isRelatedTo: { '@type': 'Service', '@id': `${url('/website-design')}#service`, name: 'Website Design' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: p.faqs.map((f: { q: string; a: string }) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+      })),
+    },
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Website Design', path: '/website-design' },
+      { name: seo.focus, path: p.path },
     ]),
   ];
 }

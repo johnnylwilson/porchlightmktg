@@ -26,6 +26,14 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
     focus: 'Website Design',
     description: 'Website design from Porchlight Marketing in Lake Mary, FL. See a free, working preview of your new site within 24 hours, and pay only if you want it live.',
   },
+  'roofing-websites': {
+    focus: 'Websites for Roofing Companies',
+    description: 'Websites for roofing companies from Porchlight Marketing in Lake Mary, FL. Four designs built for roofers, with a free working preview within 24 hours.',
+  },
+  'landscaping-websites': {
+    focus: 'Websites for Landscaping Companies',
+    description: 'Websites for landscaping companies from Porchlight Marketing in Lake Mary, FL. Four designs made for landscapers, with a free working preview in one day.',
+  },
   'free-preview': {
     focus: 'Free Website Preview',
     description: 'Get a free website preview from Porchlight Marketing in Lake Mary, FL. Choose a template or request a custom design, and see your new site within 24 hours.',
