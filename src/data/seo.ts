@@ -36,7 +36,7 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
   },
   'hvac-websites': {
     focus: 'Websites for HVAC Companies',
-    description: 'Websites for HVAC companies from Porchlight Marketing in Lake Mary, FL. Four designs built for heating and cooling pros, and a free working preview in 24 hours.',
+    description: 'Need websites for HVAC companies? Porchlight Marketing in Lake Mary, FL builds them from four heating and cooling designs, and you see a free preview first.',
   },
   'plumbing-websites': {
     focus: 'Websites for Plumbing Companies',
@@ -44,7 +44,7 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
   },
   'pool-websites': {
     focus: 'Websites for Pool Companies',
-    description: 'Websites for pool companies by Porchlight Marketing in Lake Mary, FL. Four designs made for pool service businesses, with a free working preview in 24 hours.',
+    description: 'Porchlight Marketing builds websites for pool companies from Lake Mary, FL. Choose a design made for pool service businesses and try a free preview in 24 hours.',
   },
   'free-preview': {
     focus: 'Free Website Preview',

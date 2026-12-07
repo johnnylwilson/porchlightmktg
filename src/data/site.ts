@@ -186,12 +186,12 @@ export const industryPages: Record<string, any> = {
     trade: 'HVAC',
     tradeLower: 'HVAC',
     h1: ['Websites for', 'HVAC companies'],
-    intro: 'When the AC quits in July, homeowners grab a phone and search for help close by. I design HVAC websites to appear for those searches and make booking a visit easy, and I\'ll have a free working preview of yours ready within 24 hours.',
+    intro: 'When the AC quits in July, homeowners search for help close by. I design HVAC websites to appear for those searches and make booking a visit easy, and your free preview can be ready to click through by tomorrow.',
     edge: {
       title: ['A free look first,', 'with SEO underneath'],
       cards: [
         { icon: 'clock', t: 'Your HVAC preview, ready in a day', d: 'Tell me which heating and cooling services you offer and where your trucks go. Within 24 hours I\'ll send a link to a working HVAC site with those details in place. Looking costs nothing, and the launch fee only comes up if you decide to put it online.' },
-        { icon: 'search', t: 'Search work from the first page', d: 'AC repair, AC installation and maintenance each get their own page, and so does every town you list. Each month, your plan adds two articles on questions homeowners ask about cooling and heating, along with SEO updates as Google changes.' },
+        { icon: 'search', t: 'Search work from the first page', d: 'AC repair, AC installation and maintenance each get their own page, as does each town you list. Each month, your plan adds two articles on questions homeowners ask about cooling and heating, along with SEO updates as Google changes.' },
       ],
       facts: [
         { n: '$0', d: 'to preview your HVAC site' },
@@ -242,8 +242,8 @@ export const industryPages: Record<string, any> = {
       { q: 'Do you write the pages for AC repair, installation and maintenance?', a: 'Yes. I write them from what you tell me about the systems you service, the equipment you put in and where your techs work. You review every page before launch, and I adjust anything that doesn\'t fit how you talk to customers.' },
       { q: 'Can I list heating services along with cooling?', a: 'Yes. A template site holds three services, three towns and a pair of offices. Heat pumps, ductwork or indoor air quality as separate pages would call for a custom site, where each one can have its own.' },
       { q: 'How soon will Google show my HVAC site?', a: 'Google tends to find a new site within a few days. Ranking for busy searches like AC repair in your town takes longer and depends on how crowded your market is, the reviews you collect and how complete your Business Profile is. Each month your plan adds new content and SEO updates to keep building.' },
-      { q: 'Can customers request service from the website?', a: 'Yes. A short form asks for their name, phone, ZIP code and what\'s going on with the system. Requests come straight to your inbox, with spam screened out.' },
-      { q: 'Does the website affect my spot in Google Maps?', a: 'Some. Google sorts the map results mainly by three things: the Business Profile you keep up, the reviews you\'ve earned and the distance between you and the person searching. Your site adds weight with clear service and town pages, then gives the people who land on it a quick way to call.' },
+      { q: 'Can customers request service from the website?', a: 'Yes. A short form asks for their name, phone, ZIP code and what\'s going on with the system. Requests land directly in your email, with spam screened out.' },
+      { q: 'Does the website affect my spot in Google Maps?', a: 'Some. Google sorts the map results mainly by three things: the Business Profile you keep up, the reviews you\'ve earned and the distance between you and the person searching. Your site adds weight with separate service and town pages, then gives the people who land on it a quick way to call.' },
     ],
     finalTitle: 'See your HVAC website before you decide',
     finalText: 'Pick a design from above, or describe a custom look, and I\'ll send a link to your working HVAC site within a day. Click around, then decide if you want it live.',
@@ -254,11 +254,11 @@ export const industryPages: Record<string, any> = {
     path: '/website-design/plumbing',
     trade: 'Plumbing',
     h1: ['Websites for', 'plumbing companies'],
-    intro: 'A burst pipe or a backed-up drain sends people straight to Google looking for a plumber nearby. I build plumbing websites set up to appear in those searches and make calling you effortless, and a free working preview of yours can be in your inbox within 24 hours.',
+    intro: 'A burst pipe or a backed-up drain sends people straight to Google looking for a plumber nearby. I build plumbing websites set up to appear in those searches and make calling you effortless, and you can see a free, working version of yours within a day.',
     edge: {
       title: ['Free to see,', 'built for search'],
       cards: [
-        { icon: 'clock', t: 'A plumbing site to try, free', d: 'Send me your services and the towns your plumbers cover, and within a day you\'ll get a link to a working plumbing site with all of it filled in. Nothing is due to look at it, and you\'d only pay to launch if you want it published.' },
+        { icon: 'clock', t: 'A plumbing site to try, free', d: 'Send me your services and the towns your plumbers cover, and within a day you\'ll have a working plumbing site to open with all of it filled in. Nothing is due to look at it, and you\'d only pay to launch if you want it published.' },
         { icon: 'search', t: 'SEO on every page', d: 'Drain cleaning, leak repair and water heater repair each have a focused page, and every town you serve gets one too. Your monthly plan then adds two new articles on plumbing questions homeowners look up, plus SEO adjustments as search evolves.' },
       ],
       facts: [
@@ -306,12 +306,12 @@ export const industryPages: Record<string, any> = {
     faqTitle: 'What plumbers ask me',
     faqLede: ['Have a question about your plumbing company? Call', 'to talk it over with me.'],
     faqs: [
-      { q: 'Can my site come up for "plumber near me" searches?', a: 'Those searches depend a great deal on your Google Business Profile and on where the person searching happens to be. Your site adds support through a dedicated page per service and per town, along with structured data naming your address and coverage area, which helps Google connect your company with nearby searches.' },
+      { q: 'Can my site come up for "plumber near me" searches?', a: 'Those searches depend a great deal on the Google listing for your business and on where the person searching happens to be. Your site adds support through a dedicated page per service and per town, along with structured data naming your address and coverage area, which helps Google connect your company with nearby searches.' },
       { q: 'Do I need to write about drain cleaning and water heaters myself?', a: 'No. I write those pages using what you tell me about the jobs you take, the equipment you install and where you send plumbers. You read it all before launch and tell me what to change.' },
       { q: 'What if I offer more than three plumbing services?', a: 'The template plan covers a maximum of three services and three service areas, across one or two offices. If repiping, sewer lines or water filtration should have pages of their own as well, the custom site has space for all of them.' },
       { q: 'Can people book a plumber from the site?', a: 'They can send a request. The form asks for their contact details, ZIP code and what\'s wrong, and it lands in your inbox with spam removed. Your number stays a tap away for anyone who would rather call.' },
       { q: 'Will the site work on a phone?', a: 'Yes. Every page is built for small screens first, since many people look for a plumber on their phone, often in a hurry. The call button and request form are easy to reach with a thumb.' },
-      { q: 'Is a new website enough to get into the map results?', a: 'On its own, no. The map pack weighs your Google Business Profile, your review count and rating, and how near the searcher is. A website with clear service and town pages strengthens that profile and makes it easy for visitors to reach you.' },
+      { q: 'Is a new website enough to get into the map results?', a: 'On its own, no. The map pack weighs your Google Business Profile, your review count and rating, and how near the searcher is. A website with dedicated service and town pages strengthens that profile and makes it easy for visitors to reach you.' },
     ],
     finalTitle: 'Ready to see your plumbing site?',
     finalText: 'Pick a design or request a custom version. Within 24 hours I\'ll email you a working copy of your plumbing website to look over, then you choose whether to launch.',
@@ -322,11 +322,11 @@ export const industryPages: Record<string, any> = {
     path: '/website-design/pool',
     trade: 'Pool',
     h1: ['Websites for', 'pool companies'],
-    intro: 'Pool owners go looking for help when the water turns cloudy, the pump starts grinding or they\'re tired of skimming every weekend. I build pool company websites aimed at those searches, and I\'ll have a free working version of your site ready to explore within 24 hours.',
+    intro: 'Pool owners go looking for help when the water turns cloudy, the pump starts grinding or they\'re tired of skimming every weekend. I build pool company websites aimed at those searches, and a free version of yours will be ready to explore within 24 hours.',
     edge: {
       title: ['See it first,', 'with search in mind'],
       cards: [
-        { icon: 'clock', t: 'A free pool site within 24 hours', d: 'List the pool services you offer and the neighborhoods on your routes, and I\'ll build a working site with them in place by the next day. It\'s free to open and explore, and the launch fee applies only if you want to keep it.' },
+        { icon: 'clock', t: 'A free pool site within 24 hours', d: 'List your pool services and the neighborhoods on your routes, and I\'ll build a working site with them in place by the next day. It\'s free to open and explore, and the launch fee applies only if you want to keep it.' },
         { icon: 'search', t: 'Search set up for pool owners', d: 'Weekly cleaning, equipment repair and green-to-clean recovery each get a page, along with every town on your routes. After launch, your plan keeps adding two posts a month on pool care questions, plus SEO updates as Google shifts.' },
       ],
       facts: [
@@ -341,7 +341,7 @@ export const industryPages: Record<string, any> = {
       title: ['What your pool', 'website includes'],
       cards: [
         { icon: 'search', t: 'Set up for search', d: 'Each page is written around what people type when they need pool help, with keyword-focused titles, quick load times and business schema that lists your services, offices and route towns.' },
-        { icon: 'layers', t: 'Service pages that stand alone', d: 'Weekly pool cleaning, equipment repair and green-to-clean are separate needs, so each one gets a page aimed at the people searching for it.' },
+        { icon: 'layers', t: 'Service pages that stand alone', d: 'Weekly pool cleaning, equipment repair and green-to-clean are separate needs, and every one of them has its own page aimed at the people searching for it.' },
         { icon: 'map', t: 'Every town on your route', d: 'Pages for the towns your technicians visit help you appear when someone searches for pool service in their city.' },
         { icon: 'star', t: 'Reviews up front', d: 'Your Google reviews show on the pages where pool owners compare companies, so your customers\' words are right there when they decide.' },
         { icon: 'phone', t: 'Requests from any phone', d: 'A short form asks about the pool and what it needs, and a call button sits beside it for owners who would rather talk.' },
@@ -360,7 +360,7 @@ export const industryPages: Record<string, any> = {
     },
     pricing: {
       title: ['Pricing for', 'pool company websites'],
-      lede: 'Pool companies get the same two plans as everyone I work with. Go with a template built from one of the designs above, or choose a custom site if you run many services or several offices.',
+      lede: 'Pool companies can pick either of my two plans. Go with a template built from one of the designs above, or choose a custom site if you run many services or several offices.',
       tiers: [
         { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'Choose one of the four pool designs, set up with your brand, services and route towns.' },
         { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design drawn up for your pool company, sized for every service, office and town you list.' },
@@ -368,14 +368,14 @@ export const industryPages: Record<string, any> = {
     },
     designer: {
       title: 'Meet your pool site designer',
-      text: 'I\'m Johnny Wilson, and I run Porchlight out of Lake Mary. From the first preview through launch and every monthly update after, I\'m the person working on your pool company\'s site, so questions come straight to me.',
+      text: 'I\'m Johnny Wilson, the owner of Porchlight in Lake Mary. From the first preview through launch and every monthly update after, I\'m the person working on your pool company\'s site, so questions come straight to me.',
       facts: [{ n: '100%', d: 'of new sites placed on page one' }, { n: '200+', d: 'sites created or refreshed' }, { n: '7+', d: 'years in this field' }],
     },
     faqTitle: 'Pool company website FAQs',
     faqLede: ['Thinking it over for your pool business? Call', 'and let\'s work through it.'],
     faqs: [
       { q: 'Can the site explain my weekly service routes?', a: 'Yes. Your service area pages name the towns your technicians visit, and the homepage lists your offices. If you only take on new customers in certain neighborhoods, I can note that so owners know before they ask.' },
-      { q: 'Will you write the pages about cleaning and repairs?', a: 'I will. You tell me how your visits work, what equipment you repair and which towns you cover, and I write the pages from there. You get to read and approve each one before the site launches.' },
+      { q: 'Who writes the cleaning and repair pages?', a: 'I will. You tell me how your visits work, what equipment you repair and which towns you cover, and I write the pages from there. You get to read and approve each one before the site launches.' },
       { q: 'I also resurface pools and service heaters. Which plan fits?', a: 'On the template site there\'s space for three services, three towns and up to two offices. Resurfacing, heater service, leak detection or new construction offered as extra services would each get a page on a custom site.' },
       { q: 'How long until people find my pool company on Google?', a: 'Google normally picks up a new site within days. Climbing for competitive pool searches takes more time and depends on nearby competitors, your reviews and your Business Profile. Monthly posts and SEO updates keep adding to the site after launch.' },
       { q: 'Can pool owners ask for a quote online?', a: 'Yes. The request form asks what the pool needs and whether it\'s screened, and each request is emailed to you with junk submissions filtered out.' },
