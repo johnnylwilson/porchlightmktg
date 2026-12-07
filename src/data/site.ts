@@ -39,6 +39,9 @@ export const designMeta: Record<string, { number: number; name: string }> = {
 export const industries = [
   { slug: 'roofing', nav: 'Roofing' },
   { slug: 'landscaping', nav: 'Landscaping' },
+  { slug: 'hvac', nav: 'HVAC' },
+  { slug: 'plumbing', nav: 'Plumbing' },
+  { slug: 'pool', nav: 'Pool' },
 ];
 export const industryPages: Record<string, any> = {
   roofing: {
@@ -176,7 +179,211 @@ export const industryPages: Record<string, any> = {
     finalTitle: 'Ready to click through your landscaping site?',
     finalText: 'Choose a design or ask for something custom, and within 24 hours your own landscaping site will be ready to open and explore. Decide once you have seen it.',
   },
-
+  hvac: {
+    key: 'hvac-websites',
+    gbpHeading: 'Websites for HVAC contractors in Lake Mary',
+    path: '/website-design/hvac',
+    trade: 'HVAC',
+    tradeLower: 'HVAC',
+    h1: ['Websites for', 'HVAC companies'],
+    intro: 'When the AC quits in July, homeowners grab a phone and search for help close by. I design HVAC websites to appear for those searches and make booking a visit easy, and I\'ll have a free working preview of yours ready within 24 hours.',
+    edge: {
+      title: ['A free look first,', 'with SEO underneath'],
+      cards: [
+        { icon: 'clock', t: 'Your HVAC preview, ready in a day', d: 'Tell me which heating and cooling services you offer and where your trucks go. Within 24 hours I\'ll send a link to a working HVAC site with those details in place. Looking costs nothing, and the launch fee only comes up if you decide to put it online.' },
+        { icon: 'search', t: 'Search work from the first page', d: 'AC repair, AC installation and maintenance each get their own page, and so does every town you list. Each month, your plan adds two articles on questions homeowners ask about cooling and heating, along with SEO updates as Google changes.' },
+      ],
+      facts: [
+        { n: '$0', d: 'to preview your HVAC site' },
+        { n: '24 hrs', d: 'until your link arrives' },
+        { n: 'SEO', d: 'on every service page' },
+        { n: 'Monthly', d: 'cancel when you like' },
+      ],
+    },
+    needs: {
+      eyebrow: 'Inside every site',
+      title: ['What comes with', 'your HVAC website'],
+      cards: [
+        { icon: 'search', t: 'Built for Google', d: 'Titles and descriptions are written around the cooling and heating searches people type, pages load fast on a phone, and HVACBusiness schema tells Google your services, offices and the towns you cover.' },
+        { icon: 'layers', t: 'One page per service', d: 'AC repair, new system installs and seasonal tune-ups each get a dedicated page, so a homeowner searching for any of those reaches the page about it.' },
+        { icon: 'map', t: 'Town pages for your area', d: 'A page for each town near your office gives you a better shot at the searches homeowners make with a city name in them.' },
+        { icon: 'star', t: 'Reviews and license number', d: 'Your Google reviews and state license number appear on the pages where homeowners weigh whether to call you or the next company.' },
+        { icon: 'phone', t: 'Calls in one tap', d: 'Tap-to-call buttons and a short service request form, so a homeowner sitting in a warm house can reach you quickly.' },
+        { icon: 'edit', t: 'I write the pages', d: 'Before writing, I look into what homeowners search when their system acts up, then write every page around your services and service area.' },
+      ],
+    },
+    designs: {
+      eyebrow: 'The designs',
+      title: ['Four designs,', 'ready for HVAC'],
+      items: [
+        { name: 'Around Town Air', template: 'around-town', url: showcase('hvac', 'around-town'), full: fullSite('hvac', 'around-town'), img: '/images/samples/hvac-around-town.webp', w: 784, h: 4653 },
+        { name: 'Open Door Air', template: 'open-door', url: showcase('hvac', 'open-door'), full: fullSite('hvac', 'open-door'), img: '/images/samples/hvac-open-door.webp', w: 784, h: 5038 },
+        { name: 'On Call Air', template: 'on-call', url: showcase('hvac', 'on-call'), full: fullSite('hvac', 'on-call'), img: '/images/samples/hvac-on-call.webp', w: 784, h: 5136 },
+        { name: 'Close to Home Air', template: 'close-to-home', url: showcase('hvac', 'close-to-home'), full: fullSite('hvac', 'close-to-home'), img: '/images/samples/hvac-close-to-home.webp', w: 784, h: 4702 },
+      ],
+    },
+    pricing: {
+      title: ['HVAC website', 'pricing'],
+      lede: 'HVAC companies pick from the same two plans every Porchlight client has. Templates are built on one of the designs shown on this page, and a custom site suits a shop with more services, offices or towns to cover.',
+      tiers: [
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'Any of the four HVAC designs, set up with your branding, services and service area.' },
+        { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A one-off design for your HVAC brand, with pages for every service and office you run.' },
+      ],
+    },
+    designer: {
+      title: 'The person behind your HVAC site',
+      text: 'I\'m Johnny Wilson, and Porchlight is my web design business in Lake Mary. I build, write and launch your HVAC site on my own, and I\'m the one who handles your updates every month after it goes live.',
+      facts: [{ n: '100%', d: 'of my new sites hit page one of Google' }, { n: '200+', d: 'websites designed or rebuilt' }, { n: '7+', d: 'years in web design' }],
+    },
+    faqTitle: 'HVAC website questions',
+    faqLede: ['Want to talk about your HVAC business first? Call', 'and I\'m happy to go over it.'],
+    faqs: [
+      { q: 'Can the site show my state HVAC license?', a: 'Yes. Your license number sits in the footer on every page, and it can also go near your reviews, since many homeowners look for it before they book.' },
+      { q: 'Do you write the pages for AC repair, installation and maintenance?', a: 'Yes. I write them from what you tell me about the systems you service, the equipment you put in and where your techs work. You review every page before launch, and I adjust anything that doesn\'t fit how you talk to customers.' },
+      { q: 'Can I list heating services along with cooling?', a: 'Yes. A template site holds three services, three towns and a pair of offices. Heat pumps, ductwork or indoor air quality as separate pages would call for a custom site, where each one can have its own.' },
+      { q: 'How soon will Google show my HVAC site?', a: 'Google tends to find a new site within a few days. Ranking for busy searches like AC repair in your town takes longer and depends on how crowded your market is, the reviews you collect and how complete your Business Profile is. Each month your plan adds new content and SEO updates to keep building.' },
+      { q: 'Can customers request service from the website?', a: 'Yes. A short form asks for their name, phone, ZIP code and what\'s going on with the system. Requests come straight to your inbox, with spam screened out.' },
+      { q: 'Does the website affect my spot in Google Maps?', a: 'Some. Google sorts the map results mainly by three things: the Business Profile you keep up, the reviews you\'ve earned and the distance between you and the person searching. Your site adds weight with clear service and town pages, then gives the people who land on it a quick way to call.' },
+    ],
+    finalTitle: 'See your HVAC website before you decide',
+    finalText: 'Pick a design from above, or describe a custom look, and I\'ll send a link to your working HVAC site within a day. Click around, then decide if you want it live.',
+  },
+  plumbing: {
+    key: 'plumbing-websites',
+    gbpHeading: 'Websites for plumbers in Lake Mary',
+    path: '/website-design/plumbing',
+    trade: 'Plumbing',
+    h1: ['Websites for', 'plumbing companies'],
+    intro: 'A burst pipe or a backed-up drain sends people straight to Google looking for a plumber nearby. I build plumbing websites set up to appear in those searches and make calling you effortless, and a free working preview of yours can be in your inbox within 24 hours.',
+    edge: {
+      title: ['Free to see,', 'built for search'],
+      cards: [
+        { icon: 'clock', t: 'A plumbing site to try, free', d: 'Send me your services and the towns your plumbers cover, and within a day you\'ll get a link to a working plumbing site with all of it filled in. Nothing is due to look at it, and you\'d only pay to launch if you want it published.' },
+        { icon: 'search', t: 'SEO on every page', d: 'Drain cleaning, leak repair and water heater repair each have a focused page, and every town you serve gets one too. Your monthly plan then adds two new articles on plumbing questions homeowners look up, plus SEO adjustments as search evolves.' },
+      ],
+      facts: [
+        { n: '$0', d: 'for your plumbing preview' },
+        { n: '1 day', d: 'to get your preview' },
+        { n: 'Google', d: 'set up from launch' },
+        { n: 'No contract', d: 'stop any month' },
+      ],
+    },
+    needs: {
+      eyebrow: 'What you get',
+      title: ['Inside your', 'plumbing website'],
+      cards: [
+        { icon: 'search', t: 'Search ready at launch', d: 'Page titles and descriptions target the plumbing searches people make, pages load quickly on any phone, and Plumber schema spells out your services, offices and service area for Google.' },
+        { icon: 'layers', t: 'Separate service pages', d: 'Drain cleaning, leak repair and water heater work are different searches, so each has its own page written for the homeowner looking for that fix.' },
+        { icon: 'map', t: 'Pages for nearby towns', d: 'Each town around your office gets a page, which helps when someone searches for a plumber by city name.' },
+        { icon: 'star', t: 'Reviews people can read', d: 'Your Google reviews appear beside the places where a homeowner decides to call, so they can see what earlier customers said first.' },
+        { icon: 'phone', t: 'Fast to call or book', d: 'A call button stays within reach and the request form is short, so someone with water on the floor can contact you without hunting.' },
+        { icon: 'edit', t: 'Every word written for you', d: 'I study what people search when a drain clogs or a pipe leaks, then write each page around your services and the towns your crew covers.' },
+      ],
+    },
+    designs: {
+      eyebrow: 'Pick a design',
+      title: ['Four designs,', 'built for plumbers'],
+      items: [
+        { name: 'Around Town Plumbing', template: 'around-town', url: showcase('plumbing', 'around-town'), full: fullSite('plumbing', 'around-town'), img: '/images/samples/plumbing-around-town.webp', w: 784, h: 4785 },
+        { name: 'Open Door Plumbing', template: 'open-door', url: showcase('plumbing', 'open-door'), full: fullSite('plumbing', 'open-door'), img: '/images/samples/plumbing-open-door.webp', w: 784, h: 5119 },
+        { name: 'On Call Plumbing', template: 'on-call', url: showcase('plumbing', 'on-call'), full: fullSite('plumbing', 'on-call'), img: '/images/samples/plumbing-on-call.webp', w: 784, h: 5301 },
+        { name: 'Close to Home Plumbing', template: 'close-to-home', url: showcase('plumbing', 'close-to-home'), full: fullSite('plumbing', 'close-to-home'), img: '/images/samples/plumbing-close-to-home.webp', w: 784, h: 4826 },
+      ],
+    },
+    pricing: {
+      title: ['What a plumbing', 'website costs'],
+      lede: 'Plumbers choose between the two plans I offer every business. The template plan uses a design from this page, while the custom plan fits a company with a longer service list or more locations.',
+      tiers: [
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of the four plumbing designs, finished in your colors with your logo, services and towns.' },
+        { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design created for your plumbing company alone, sized for each service and location you have.' },
+      ],
+    },
+    designer: {
+      title: 'Who you work with',
+      text: 'My name is Johnny Wilson. I design, write and build every plumbing site at Porchlight myself from my office in Lake Mary, and I take care of the monthly updates too, so there\'s never a handoff to someone new.',
+      facts: [{ n: '100%', d: 'of the new sites I launched hit page one' }, { n: '200+', d: 'sites launched or overhauled' }, { n: '7+', d: 'years building websites' }],
+    },
+    faqTitle: 'What plumbers ask me',
+    faqLede: ['Have a question about your plumbing company? Call', 'to talk it over with me.'],
+    faqs: [
+      { q: 'Can my site come up for "plumber near me" searches?', a: 'Those searches depend a great deal on your Google Business Profile and on where the person searching happens to be. Your site adds support through a dedicated page per service and per town, along with structured data naming your address and coverage area, which helps Google connect your company with nearby searches.' },
+      { q: 'Do I need to write about drain cleaning and water heaters myself?', a: 'No. I write those pages using what you tell me about the jobs you take, the equipment you install and where you send plumbers. You read it all before launch and tell me what to change.' },
+      { q: 'What if I offer more than three plumbing services?', a: 'The template plan covers a maximum of three services and three service areas, across one or two offices. If repiping, sewer lines or water filtration should have pages of their own as well, the custom site has space for all of them.' },
+      { q: 'Can people book a plumber from the site?', a: 'They can send a request. The form asks for their contact details, ZIP code and what\'s wrong, and it lands in your inbox with spam removed. Your number stays a tap away for anyone who would rather call.' },
+      { q: 'Will the site work on a phone?', a: 'Yes. Every page is built for small screens first, since many people look for a plumber on their phone, often in a hurry. The call button and request form are easy to reach with a thumb.' },
+      { q: 'Is a new website enough to get into the map results?', a: 'On its own, no. The map pack weighs your Google Business Profile, your review count and rating, and how near the searcher is. A website with clear service and town pages strengthens that profile and makes it easy for visitors to reach you.' },
+    ],
+    finalTitle: 'Ready to see your plumbing site?',
+    finalText: 'Pick a design or request a custom version. Within 24 hours I\'ll email you a working copy of your plumbing website to look over, then you choose whether to launch.',
+  },
+  pool: {
+    key: 'pool-websites',
+    gbpHeading: 'Websites for pool service companies in Lake Mary',
+    path: '/website-design/pool',
+    trade: 'Pool',
+    h1: ['Websites for', 'pool companies'],
+    intro: 'Pool owners go looking for help when the water turns cloudy, the pump starts grinding or they\'re tired of skimming every weekend. I build pool company websites aimed at those searches, and I\'ll have a free working version of your site ready to explore within 24 hours.',
+    edge: {
+      title: ['See it first,', 'with search in mind'],
+      cards: [
+        { icon: 'clock', t: 'A free pool site within 24 hours', d: 'List the pool services you offer and the neighborhoods on your routes, and I\'ll build a working site with them in place by the next day. It\'s free to open and explore, and the launch fee applies only if you want to keep it.' },
+        { icon: 'search', t: 'Search set up for pool owners', d: 'Weekly cleaning, equipment repair and green-to-clean recovery each get a page, along with every town on your routes. After launch, your plan keeps adding two posts a month on pool care questions, plus SEO updates as Google shifts.' },
+      ],
+      facts: [
+        { n: '$0', d: 'to open your pool preview' },
+        { n: '24 hrs', d: 'from form to working link' },
+        { n: 'Google', d: 'ready on day one' },
+        { n: 'Monthly', d: 'leave whenever you want' },
+      ],
+    },
+    needs: {
+      eyebrow: 'Included',
+      title: ['What your pool', 'website includes'],
+      cards: [
+        { icon: 'search', t: 'Set up for search', d: 'Each page is written around what people type when they need pool help, with keyword-focused titles, quick load times and business schema that lists your services, offices and route towns.' },
+        { icon: 'layers', t: 'Service pages that stand alone', d: 'Weekly pool cleaning, equipment repair and green-to-clean are separate needs, so each one gets a page aimed at the people searching for it.' },
+        { icon: 'map', t: 'Every town on your route', d: 'Pages for the towns your technicians visit help you appear when someone searches for pool service in their city.' },
+        { icon: 'star', t: 'Reviews up front', d: 'Your Google reviews show on the pages where pool owners compare companies, so your customers\' words are right there when they decide.' },
+        { icon: 'phone', t: 'Requests from any phone', d: 'A short form asks about the pool and what it needs, and a call button sits beside it for owners who would rather talk.' },
+        { icon: 'edit', t: 'Copy handled for you', d: 'I look up how pool owners search for cleaning and repairs, then write each of your pages to match your services and the areas your technicians reach.' },
+      ],
+    },
+    designs: {
+      eyebrow: 'Design options',
+      title: ['Four designs,', 'made for pool pros'],
+      items: [
+        { name: 'Around Town Pools', template: 'around-town', url: showcase('pool', 'around-town'), full: fullSite('pools', 'around-town'), img: '/images/samples/pool-around-town.webp', w: 784, h: 4845 },
+        { name: 'Open Door Pools', template: 'open-door', url: showcase('pool', 'open-door'), full: fullSite('pools', 'open-door'), img: '/images/samples/pool-open-door.webp', w: 784, h: 5184 },
+        { name: 'On Call Pools', template: 'on-call', url: showcase('pool', 'on-call'), full: fullSite('pools', 'on-call'), img: '/images/samples/pool-on-call.webp', w: 784, h: 5353 },
+        { name: 'Close to Home Pools', template: 'close-to-home', url: showcase('pool', 'close-to-home'), full: fullSite('pools', 'close-to-home'), img: '/images/samples/pool-close-to-home.webp', w: 784, h: 4890 },
+      ],
+    },
+    pricing: {
+      title: ['Pricing for', 'pool company websites'],
+      lede: 'Pool companies get the same two plans as everyone I work with. Go with a template built from one of the designs above, or choose a custom site if you run many services or several offices.',
+      tiers: [
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'Choose one of the four pool designs, set up with your brand, services and route towns.' },
+        { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design drawn up for your pool company, sized for every service, office and town you list.' },
+      ],
+    },
+    designer: {
+      title: 'Meet your pool site designer',
+      text: 'I\'m Johnny Wilson, and I run Porchlight out of Lake Mary. From the first preview through launch and every monthly update after, I\'m the person working on your pool company\'s site, so questions come straight to me.',
+      facts: [{ n: '100%', d: 'of new sites placed on page one' }, { n: '200+', d: 'sites created or refreshed' }, { n: '7+', d: 'years in this field' }],
+    },
+    faqTitle: 'Pool company website FAQs',
+    faqLede: ['Thinking it over for your pool business? Call', 'and let\'s work through it.'],
+    faqs: [
+      { q: 'Can the site explain my weekly service routes?', a: 'Yes. Your service area pages name the towns your technicians visit, and the homepage lists your offices. If you only take on new customers in certain neighborhoods, I can note that so owners know before they ask.' },
+      { q: 'Will you write the pages about cleaning and repairs?', a: 'I will. You tell me how your visits work, what equipment you repair and which towns you cover, and I write the pages from there. You get to read and approve each one before the site launches.' },
+      { q: 'I also resurface pools and service heaters. Which plan fits?', a: 'On the template site there\'s space for three services, three towns and up to two offices. Resurfacing, heater service, leak detection or new construction offered as extra services would each get a page on a custom site.' },
+      { q: 'How long until people find my pool company on Google?', a: 'Google normally picks up a new site within days. Climbing for competitive pool searches takes more time and depends on nearby competitors, your reviews and your Business Profile. Monthly posts and SEO updates keep adding to the site after launch.' },
+      { q: 'Can pool owners ask for a quote online?', a: 'Yes. The request form asks what the pool needs and whether it\'s screened, and each request is emailed to you with junk submissions filtered out.' },
+      { q: 'Does my website help me show up in Google Maps?', a: 'It helps, but Maps placement comes down mostly to the strength of your Business Profile, your star rating and how far the searcher is from you. Strong service and town pages back up that profile, and a clear call button helps the people who find you get in touch.' },
+    ],
+    finalTitle: 'Want to look at your pool site first?',
+    finalText: 'Tell me which design you like, or that you\'d rather go custom, and your pool company\'s working website will be ready to explore within a day. Make the call once you\'ve seen it.',
+  },
 };
 
 // Template designs shown on /templates. Each design is demoed as a different industry on the template site;

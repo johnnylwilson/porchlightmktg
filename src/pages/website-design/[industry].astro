@@ -36,7 +36,7 @@ const hero = p.designs.items[0];
         </div>
         <a class="browser browser--sample" href={`${p.path}/${hero.template}`} aria-label={`Preview the ${hero.name} design`}>
           <div class="browser-bar"><i></i><i></i><i></i><span>{hero.full.replace('https://', '').replace(/\/$/, '')}</span></div>
-          <span class="shot shot--hero"><img src={hero.img} width={hero.w} height={hero.h} alt={`The full homepage of ${hero.name}, a sample ${p.trade.toLowerCase()} website`} fetchpriority="high" /></span>
+          <span class="shot shot--hero"><img src={hero.img} width={hero.w} height={hero.h} alt={`The full homepage of ${hero.name}, a sample ${(p.tradeLower ?? p.trade.toLowerCase())} website`} fetchpriority="high" /></span>
         </a>
       </div>
     </section>
@@ -125,7 +125,7 @@ const hero = p.designs.items[0];
     <section class="section" id="designer">
       <div class="wrap about-grid">
         <div class="portrait">
-          <img src="/images/johnny-wilson.jpg" alt={`Johnny Wilson, who designs and builds Porchlight ${p.trade.toLowerCase()} websites`} width="680" height="850" loading="lazy" decoding="async" />
+          <img src="/images/johnny-wilson.jpg" alt={`Johnny Wilson, who designs and builds Porchlight ${(p.tradeLower ?? p.trade.toLowerCase())} websites`} width="680" height="850" loading="lazy" decoding="async" />
           <div class="cap"><span>Founder</span><b>Johnny Wilson</b></div>
         </div>
         <div class="about-copy">
