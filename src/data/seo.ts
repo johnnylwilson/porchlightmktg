@@ -46,6 +46,18 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
     focus: 'Websites for Pool Companies',
     description: 'Porchlight Marketing builds websites for pool companies from Lake Mary, FL. Choose a design made for pool service businesses and try a free preview in 24 hours.',
   },
+  'pest-control-websites': {
+    focus: 'Websites for Pest Control Companies',
+    description: 'Websites for pest control companies, designed by Porchlight Marketing for termite, mosquito and general pest crews. Based in Lake Mary, FL, with a free preview.',
+  },
+  'electricians-websites': {
+    focus: 'Websites for Electricians',
+    description: 'Porchlight Marketing designs websites for electricians: four layouts for repair, lighting and panel work, free to preview, with local SEO from Lake Mary, FL.',
+  },
+  'home-inspectors-websites': {
+    focus: 'Websites for Home Inspectors',
+    description: 'Websites for home inspectors from a Lake Mary, FL designer. Porchlight Marketing builds pages for home, 4-point and wind mitigation reports. Free to preview.',
+  },
   'free-preview': {
     focus: 'Free Website Preview',
     description: 'Get a free website preview from Porchlight Marketing in Lake Mary, FL. Choose a template or request a custom design, and see your new site within 24 hours.',
