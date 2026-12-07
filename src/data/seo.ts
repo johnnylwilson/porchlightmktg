@@ -58,6 +58,18 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
     focus: 'Websites for Home Inspectors',
     description: 'Websites for home inspectors from a Lake Mary, FL designer. Porchlight Marketing builds pages for home, 4-point and wind mitigation reports. Free to preview.',
   },
+  'land-surveyors-websites': {
+    focus: 'Websites for Land Surveyors',
+    description: 'Websites for land surveyors, designed in Lake Mary, FL by Porchlight Marketing, with pages for boundary, topographic and elevation work. See a free draft.',
+  },
+  'septic-websites': {
+    focus: 'Websites for Septic Companies',
+    description: 'Websites for septic companies that pump, inspect and repair drain fields. Porchlight Marketing writes and builds each one in Lake Mary, FL. Preview it free.',
+  },
+  'screen-enclosures-websites': {
+    focus: 'Websites for Screen Enclosure Companies',
+    description: 'Websites for screen enclosure companies covering pool cages, rescreening and patios, built by Porchlight Marketing near Lake Mary, FL. View a free draft.',
+  },
   'free-preview': {
     focus: 'Free Website Preview',
     description: 'Get a free website preview from Porchlight Marketing in Lake Mary, FL. Choose a template or request a custom design, and see your new site within 24 hours.',
