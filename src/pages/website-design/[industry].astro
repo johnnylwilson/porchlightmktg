@@ -67,7 +67,7 @@ const hero = p.designs.items[0];
         <div class="sec-head">
           <span class="eyebrow">{p.needs.eyebrow}</span>
           <h2>{p.needs.title[0]} {p.needs.title[1]}</h2>
-          <p class="lede">{p.needs.lede}</p>
+          {p.needs.lede && <p class="lede">{p.needs.lede}</p>}
         </div>
         <div class="cards3">
           {p.needs.cards.map((c: { icon: string; t: string; d: string }) => (

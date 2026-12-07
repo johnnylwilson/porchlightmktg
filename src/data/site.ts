@@ -63,15 +63,14 @@ export const industryPages: Record<string, any> = {
     },
     needs: {
       eyebrow: 'What it includes',
-      title: ['What a roofing website', 'needs to do'],
-      lede: 'Every roofing site I build starts with these pieces, because they are what homeowners and Google look for first.',
+      title: ['What\'s included in', 'your roofing website'],
       cards: [
+        { icon: 'search', t: 'Google ready from day one', d: 'Every page is set up to rank: page titles and descriptions written around what homeowners search, fast load times, and RoofingContractor schema that tells Google what you do and which towns you serve.' },
         { icon: 'layers', t: 'A page for each roofing service', d: 'Roof repair, roof replacement and roof inspections each get a page of their own, so a search for one of them lands on the page that answers it.' },
         { icon: 'map', t: 'Pages for the towns you cover', d: 'Service area pages for the cities around your office help you come up when a homeowner searches by town.' },
-        { icon: 'star', t: 'Proof a homeowner can check', d: 'Your Google reviews, your license number and photos from your own jobs, placed where people decide whether to call.' },
+        { icon: 'star', t: 'Proof a homeowner can check', d: 'Your Google reviews and your license number, placed where people decide whether to call.' },
         { icon: 'phone', t: 'Easy to reach from a phone', d: 'Call buttons throughout the page and a short request form, so someone dealing with a leak can reach you in a tap or two.' },
-        { icon: 'chat', t: 'Answers for storm season', d: 'Plain answers to what people ask after bad weather, like what to do about an active leak and when a repair is enough.' },
-        { icon: 'search', t: 'Set up for Google from day one', d: 'Fast pages, clean code and RoofingContractor schema that tells Google what you do and where your offices are.' },
+        { icon: 'edit', t: 'Copywriting included', d: 'I research what homeowners search for before they call a roofer, then write every page myself around your services and towns.' },
       ],
     },
     designs: {
@@ -102,7 +101,7 @@ export const industryPages: Record<string, any> = {
     faqs: [
       { q: 'Can the site show my roofing license number?', a: 'Yes. Your license number goes in the footer of every page. Homeowners often check it before they call, so it can also sit near your reviews.' },
       { q: 'Will you write the pages about roof repair, replacement and inspections?', a: 'Yes. I write each service page from what you tell me about how you work, the materials you install and the towns you cover. You read everything before launch, and I change anything that doesn\'t sound like you.' },
-      { q: 'Can I use photos of my own roofing jobs?', a: 'Please do. The previews use stock photos, and once you send pictures of your crew and finished roofs, I swap them in. Real job photos tell a homeowner far more than stock images can.' },
+      { q: 'How long until my roofing site shows up on Google?', a: 'Google usually finds a new site within days. Moving up for competitive roofing searches takes longer and depends on the competition in your area, your reviews and your Google Business Profile. Your monthly plan keeps adding content and SEO updates, so the site keeps gaining ground after launch.' },
       { q: 'I offer more than three roofing services. Which plan fits?', a: 'The template site covers up to three services, three service areas and two offices. If you also handle gutters, commercial roofs or tile and metal installs as separate services, a custom site gives each one its own page.' },
       { q: 'How do my Google reviews get on the site?', a: 'I add reviews from your Google Business Profile, showing the reviewer\'s name, star rating and what they wrote. When new ones come in, I can add them as one of the small edits your plan includes.' },
       { q: 'Will a new website get my roofing company into the map results?', a: 'The website helps, but the map results lean mostly on your Google Business Profile, your reviews and how close the searcher is. The site backs that up with clear service and town pages, and turns the people who find you into calls.' },
@@ -131,15 +130,14 @@ export const industryPages: Record<string, any> = {
     },
     needs: {
       eyebrow: 'What it includes',
-      title: ['What a landscaping website', 'should cover'],
-      lede: 'These are the parts I put on every landscaping site, because they answer what a homeowner wants to know before choosing a crew.',
+      title: ['Everything your', 'landscaping site comes with'],
       cards: [
+        { icon: 'search', t: 'Ready for Google at launch', d: 'Each page targets the searches people type for yard work, with keyword-focused titles and descriptions, quick load times and schema that spells out your services, service area and offices.' },
         { icon: 'layers', t: 'Each service on its own page', d: 'Lawn care and mowing, landscape design and irrigation repair are separate searches, so each one gets a page written for the people looking for it.' },
         { icon: 'map', t: 'The neighborhoods on your route', d: 'A page for each town you work in helps you show up when someone searches for yard help close to home.' },
-        { icon: 'star', t: 'Photos of yards you take care of', d: 'Before and after shots of real lawns and beds, next to your Google reviews, show the quality of your work better than any description.' },
+        { icon: 'star', t: 'Reviews where they count', d: 'Your Google reviews sit on the pages where someone decides whether to ask for a quote, so they see what your customers say before they reach out.' },
         { icon: 'phone', t: 'A quick way to ask for a quote', d: 'A short form for the property address and what they want done, with a call button close by for anyone who would rather talk.' },
-        { icon: 'chat', t: 'Answers to yard questions', d: 'Plain explanations of things like thin grass under trees, watering schedules and Florida-friendly plants, which also give Google more reasons to show your site.' },
-        { icon: 'search', t: 'Built to be read by Google', d: 'Quick-loading pages, clean code and business schema that spells out your services, your service area and your office locations.' },
+        { icon: 'edit', t: 'Pages written for you', d: 'You won\'t have to write a word. I research the searches people use to find yard help, then write each page around the services you offer and the neighborhoods you cover.' },
       ],
     },
     designs: {
@@ -168,7 +166,7 @@ export const industryPages: Record<string, any> = {
     faqTitle: 'Questions landscapers ask about their website',
     faqLede: ['Want to talk through your landscaping business? Call', 'and we can go over it together.'],
     faqs: [
-      { q: 'Can the site show before and after photos of my yards?', a: 'Yes, and they are one of the best things you can add. Send me photos from your phone and I will place them on your service pages, so people see lawns and beds you have actually worked on.' },
+      { q: 'Will my site come up for searches like "lawn care near me"?', a: 'Near me searches lean heavily on your Google Business Profile and where the searcher is. Your site backs that up with a page for each service and town, plus schema listing your address and service area, so Google can connect your business to those searches.' },
       { q: 'I offer lawn care, design, irrigation and more. Which plan fits?', a: 'A template site fits most crews: up to three services, a few towns and a couple of offices. Sod installation, tree trimming or hardscaping offered on top of that fit better on a custom build, where every one of them can have its own page.' },
       { q: 'Will you write about my services, or do I have to?', a: 'I write it. You tell me how you work, which grasses and plants you deal with and where your crews go, and I turn that into the pages. You review all of it before the site goes live.' },
       { q: 'Can the site take requests for quotes?', a: 'Yes. The request form asks for the address and what the customer needs, and each request goes straight to your inbox with spam filtered out.' },
