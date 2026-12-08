@@ -17,7 +17,9 @@ import { seoFor } from '../../data/seo';
 const { slug } = Astro.props;
 const p = industryPages[slug];
 const seo = seoFor(p.key);
-const hero = p.designs.items[0];
+// The hero shows the design that suits this trade best (hero in industries).
+const heroKey = industries.find((i) => i.slug === slug)?.hero;
+const hero = p.designs.items.find((x: { template: string }) => x.template === heroKey) ?? p.designs.items[0];
 ---
 <BaseLayout title={seo.title} description={seo.description} current={p.key} schema={industrySchemas(slug)}>
   <div class="redesign">
@@ -90,7 +92,7 @@ const hero = p.designs.items[0];
         <div class="sample-grid sample-grid--4">
           {p.designs.items.map((x: { name: string; template: string; img: string; w: number; h: number }) => (
             <a class="sample-card" href={`${p.path}/${x.template}`}>
-              <span class="shot"><img src={x.img} width={x.w} height={x.h} alt="" loading="lazy" decoding="async" /></span>
+              <span class="shot"><img src={x.img} width={x.w} height={x.h} alt={`Full homepage of ${x.name}, a sample ${p.trade.toLowerCase()} website`} loading="lazy" decoding="async" /></span>
               <span class="sample-body">
                 <h3>{x.name}</h3>
                 <span class="text-link">Preview this design <span aria-hidden="true">&rarr;</span></span>

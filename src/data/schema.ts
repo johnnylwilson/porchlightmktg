@@ -217,8 +217,31 @@ export function industrySchemas(slug: string) {
       description: seo.description,
       url: url(p.path),
       provider: { '@id': BUSINESS_ID },
-      audience: { '@type': 'BusinessAudience', name: `${p.trade} companies` },
+      audience: { '@type': 'BusinessAudience', name: p.audience ?? `${p.trade} companies` },
+      areaServed: { '@type': 'City', name: 'Lake Mary', containedInPlace: { '@type': 'State', name: 'Florida' } },
       isRelatedTo: { '@type': 'Service', '@id': `${url('/website-design')}#service`, name: 'Website Design' },
+      // The two plans on the page, as offers: a launch fee plus a monthly price ("$679+" becomes a minimum price).
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${p.trade} website plans`,
+        itemListElement: p.pricing.tiers.map((t: { name: string; launch: string; monthly: string; blurb: string }) => {
+          const launch = Number(t.launch.replace(/[^0-9.]/g, ''));
+          const from = t.launch.includes('+');
+          return {
+            '@type': 'Offer',
+            name: `${p.trade} website: ${t.name}`,
+            description: t.blurb,
+            url: url(p.path) + '#pricing',
+            priceCurrency: 'USD',
+            ...(from ? {} : { price: launch }),
+            priceSpecification: [
+              { '@type': 'PriceSpecification', name: 'Launch fee', priceCurrency: 'USD', ...(from ? { minPrice: launch } : { price: launch }) },
+              { '@type': 'UnitPriceSpecification', name: 'Monthly plan', priceCurrency: 'USD', price: Number(t.monthly.replace(/[^0-9.]/g, '')), unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+            ],
+            seller: { '@id': BUSINESS_ID },
+          };
+        }),
+      },
     },
     {
       '@context': 'https://schema.org',

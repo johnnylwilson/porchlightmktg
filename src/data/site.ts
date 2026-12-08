@@ -37,17 +37,17 @@ export const designMeta: Record<string, { number: number; name: string }> = {
   'close-to-home': { number: 4, name: 'Close to Home' },
 };
 export const industries = [
-  { slug: 'roofing', nav: 'Roofing' },
-  { slug: 'landscaping', nav: 'Landscaping' },
-  { slug: 'hvac', nav: 'HVAC' },
-  { slug: 'plumbing', nav: 'Plumbing' },
-  { slug: 'pool', nav: 'Pool' },
-  { slug: 'pest-control', nav: 'Pest control' },
-  { slug: 'electricians', nav: 'Electricians' },
-  { slug: 'home-inspectors', nav: 'Home inspectors' },
-  { slug: 'land-surveyors', nav: 'Land surveyors' },
-  { slug: 'septic', nav: 'Septic' },
-  { slug: 'screen-enclosures', nav: 'Screen enclosures' },
+  { slug: 'roofing', nav: 'Roofing', icon: 'roof', tile: 'Roofing websites', hero: 'close-to-home' },
+  { slug: 'landscaping', nav: 'Landscaping', icon: 'leaf', tile: 'Landscaping websites', hero: 'open-door' },
+  { slug: 'hvac', nav: 'HVAC', icon: 'snowflake', tile: 'HVAC websites', hero: 'close-to-home' },
+  { slug: 'plumbing', nav: 'Plumbing', icon: 'wrench', tile: 'Plumbing websites', hero: 'around-town' },
+  { slug: 'pool', nav: 'Pool', icon: 'pool', tile: 'Pool websites', hero: 'around-town' },
+  { slug: 'pest-control', nav: 'Pest control', icon: 'bug', tile: 'Pest control websites', hero: 'open-door' },
+  { slug: 'electricians', nav: 'Electricians', icon: 'bolt', tile: 'Electrician websites', hero: 'close-to-home' },
+  { slug: 'home-inspectors', nav: 'Home inspectors', icon: 'clipboard', tile: 'Home inspector websites', hero: 'close-to-home' },
+  { slug: 'land-surveyors', nav: 'Land surveyors', icon: 'tripod', tile: 'Land surveyor websites', hero: 'close-to-home' },
+  { slug: 'septic', nav: 'Septic', icon: 'drop', tile: 'Septic websites', hero: 'on-call' },
+  { slug: 'screen-enclosures', nav: 'Screen enclosures', icon: 'grid', tile: 'Screen enclosure websites', hero: 'around-town' },
 ];
 export const industryPages: Record<string, any> = {
   roofing: {
@@ -396,16 +396,16 @@ export const industryPages: Record<string, any> = {
     path: '/website-design/pest-control',
     trade: 'Pest control',
     h1: ['Websites for', 'pest control companies'],
-    intro: 'Ants in the pantry or termite wings on a windowsill send homeowners straight to Google. My pest control websites are built so your company turns up in those results, and a free sample of your own site can be live for you to explore within 24 hours.',
+    intro: 'Ants in the pantry or termite wings on a windowsill send homeowners straight to Google. My pest control websites are built so your company turns up in those results, and you can explore a free preview of your own site within 24 hours.',
     edge: {
-      title: ['Try it free,', 'SEO in every page'],
+      title: ['Free to try,', 'SEO on every page'],
       cards: [
         { icon: 'clock', t: 'A pest control site to try first', d: 'Give me the pests you treat and the towns your technicians cover. By the next day there\'s a working site built around them waiting for you, free to explore. If you want it published, that\'s when the launch fee comes in.' },
         { icon: 'search', t: 'Pages for each pest and town', d: 'General pest control, termite work and mosquito treatment each get a dedicated page, alongside a page per town in your territory. Every month after launch, two new articles on pest questions homeowners look up are added, together with SEO updates as search shifts.' },
       ],
       facts: [
-        { n: '$0', d: 'to see your pest site' },
-        { n: '24 hrs', d: 'until you can click it' },
+        { n: '$0', d: 'to see your site' },
+        { n: '24 hrs', d: 'to your preview' },
         { n: 'SEO', d: 'set up on every page' },
         { n: 'Monthly', d: 'no contract to sign' },
       ],
@@ -419,7 +419,7 @@ export const industryPages: Record<string, any> = {
         { icon: 'map', t: 'Your treatment area', d: 'Each community you service gets its own page, which gives Google a clear signal about where you work.' },
         { icon: 'star', t: 'License and reviews in view', d: 'Your Google reviews and license number sit where homeowners compare companies, so they can see who they\'re inviting into the house.' },
         { icon: 'phone', t: 'Quick inspection requests', d: 'A short form asks what they\'re seeing and where, and a call button stays nearby for people who prefer to explain it out loud.' },
-        { icon: 'edit', t: 'Copy written for pests', d: 'I study how homeowners describe ants, roaches and termites when they search, then shape each page around your treatments and the towns your trucks visit.' },
+        { icon: 'edit', t: 'Copy written for pest control', d: 'I study how homeowners describe ants, roaches and termites when they search, then shape each page around your treatments and the towns your trucks visit.' },
       ],
     },
     designs: {
@@ -434,7 +434,7 @@ export const industryPages: Record<string, any> = {
     },
     pricing: {
       title: ['Plans for', 'pest control websites'],
-      lede: 'Pest control companies get the two plans everyone at Porchlight chooses from. Start with a ready-made design, or ask for a custom site once you cover many towns or run several branches.',
+      lede: 'There are two plans for pest control companies. Start with a ready-made design, or ask for a custom site once you cover many towns or run several branches.',
       tiers: [
         { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'Your choice of the four pest control designs, filled in with your name, colors, treatments and towns.' },
         { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design drawn from scratch for your pest control brand, with room for every treatment and branch.' },
@@ -443,7 +443,7 @@ export const industryPages: Record<string, any> = {
     designer: {
       title: 'Your designer, start to finish',
       text: 'Porchlight is a one-person studio in Lake Mary, and that person is me, Johnny Wilson. I plan, write and build your pest control site, and after launch I\'m still the one making your monthly updates.',
-      facts: [{ n: '100%', d: 'new sites that made page one' }, { n: '200+', d: 'sites I have built or improved' }, { n: '7+', d: 'years of building sites' }],
+      facts: [{ n: '100%', d: 'of my new sites made page one' }, { n: '200+', d: 'sites I have built or improved' }, { n: '7+', d: 'years of building sites' }],
     },
     faqTitle: 'What pest control owners ask',
     faqLede: ['Curious how this would work for pest control? Call', 'so we can go through it.'],
@@ -511,7 +511,7 @@ export const industryPages: Record<string, any> = {
     designer: {
       title: 'Built by Johnny Wilson',
       text: 'I\'m Johnny Wilson. Working out of Lake Mary, I design and write each electrician site myself, launch it, and keep making your updates each month, so the person you called on day one is still the one you reach later.',
-      facts: [{ n: '100%', d: 'of fresh launches reached page one' }, { n: '200+', d: 'sites designed or refreshed' }, { n: '7+', d: 'years designing websites' }],
+      facts: [{ n: '100%', d: 'of my new sites reached page one' }, { n: '200+', d: 'sites designed or refreshed' }, { n: '7+', d: 'years designing websites' }],
     },
     faqTitle: 'Questions electricians ask me',
     faqLede: ['Want a quick answer about your electrical company? Call', 'if that is easier than email.'],
@@ -532,16 +532,16 @@ export const industryPages: Record<string, any> = {
     path: '/website-design/home-inspectors',
     trade: 'Home inspection',
     h1: ['Websites for', 'home inspectors'],
-    intro: 'Buyers under contract, sellers getting ready to list and homeowners facing an insurance renewal all search for an inspector they can book soon. I build home inspection websites designed to surface in those searches, and you can open a free, live draft of yours within 24 hours.',
+    intro: 'Buyers under contract, sellers getting ready to list and homeowners facing an insurance renewal all search for an inspector they can book soon. I build home inspection websites designed to surface in those searches. Within 24 hours, a free preview built for your company is ready to explore.',
     edge: {
-      title: ['A free draft first,', 'then local SEO'],
+      title: ['A free preview first,', 'then local SEO'],
       cards: [
         { icon: 'clock', t: 'Your inspection site, free to view', d: 'List the inspections you offer and the areas you drive to, and by tomorrow there\'s a working site with those details for you to open. Viewing it is free, and you only pay a launch fee if you choose to publish it.' },
         { icon: 'search', t: 'Built around inspection searches', d: 'Home inspections, 4-point inspections and wind mitigation are covered on separate pages, as is every town you cover. Each month after launch, two articles answering buyer and insurance questions are added, plus SEO tune-ups as Google updates its results.' },
       ],
       facts: [
-        { n: '$0', d: 'to open your draft site' },
-        { n: '24 hrs', d: 'from request to draft' },
+        { n: '$0', d: 'to open your site' },
+        { n: '24 hrs', d: 'to your inspection site' },
         { n: 'SEO', d: 'on each inspection page' },
         { n: 'Monthly', d: 'stop whenever you like' },
       ],
@@ -600,15 +600,15 @@ export const industryPages: Record<string, any> = {
     path: '/website-design/land-surveyors',
     trade: 'Land surveying',
     h1: ['Websites for', 'land surveyors'],
-    intro: 'Someone closing on a lot, a builder pulling a permit and a homeowner planning a fence all go looking for a surveyor nearby. I build land surveying websites with those searches in mind, and a free working draft of yours can be ready to open within 24 hours.',
+    intro: 'Someone closing on a lot, a builder pulling a permit and a homeowner planning a fence all go looking for a surveyor nearby. I build land surveying websites with those searches in mind, and within a day you can open a free version of your own surveying site.',
     edge: {
       title: ['Free to preview,', 'built to rank'],
       cards: [
-        { icon: 'clock', t: 'A surveying draft by tomorrow', d: 'Send the survey types you handle and the counties you work in. A day after that, you can click through a working version built from those details without paying anything, and launching it is entirely your call.' },
+        { icon: 'clock', t: 'A surveying site by tomorrow', d: 'Send the survey types you handle and the counties you work in. A day after that, you can click through a working version built from those details without paying anything, and launching it is entirely your call.' },
         { icon: 'search', t: 'Pages that match survey searches', d: 'Boundary surveys, topographic surveys and elevation certificates are split onto separate pages, and every town you cover is too. After launch I add two articles a month on questions buyers and builders ask, and adjust the SEO as Google changes.' },
       ],
       facts: [
-        { n: '$0', d: 'to look at your draft' },
+        { n: '$0', d: 'to look at your site' },
         { n: '24 hrs', d: 'to see a working site' },
         { n: 'SEO', d: 'on every survey page' },
         { n: 'Monthly', d: 'cancel any month' },
@@ -647,7 +647,7 @@ export const industryPages: Record<string, any> = {
     designer: {
       title: 'The person behind your surveying site',
       text: 'I\'m Johnny Wilson, and I handle the design, writing and launch of every surveying site Porchlight builds, working from Lake Mary. After launch the monthly updates come from me too, so there\'s one person to ask about anything.',
-      facts: [{ n: '100%', d: 'of launches reached page one' }, { n: '200+', d: 'websites built to date' }, { n: '7+', d: 'years designing sites' }],
+      facts: [{ n: '100%', d: 'of new builds hit page one' }, { n: '200+', d: 'websites built to date' }, { n: '7+', d: 'years designing sites' }],
     },
     faqTitle: 'Surveyor website questions',
     faqLede: ['Have something to ask about a site for your surveying firm? Call', 'whenever it suits you.'],
@@ -668,16 +668,16 @@ export const industryPages: Record<string, any> = {
     path: '/website-design/septic',
     trade: 'Septic',
     h1: ['Websites for', 'septic companies'],
-    intro: 'A slow drain, a wet patch over the drain field or a buyer asking for a septic inspection sends homeowners to Google for a local company. I build septic websites meant to come up in those searches, and your free draft can be live to open within 24 hours.',
+    intro: 'A slow drain, a wet patch over the drain field or a buyer asking for a septic inspection sends homeowners to Google for a local company. I build septic websites meant to come up in those searches, and within 24 hours you can open a free preview of yours.',
     edge: {
-      title: ['Your draft is free,', 'and SEO comes first'],
+      title: ['Your preview is free,', 'and SEO comes first'],
       cards: [
-        { icon: 'clock', t: 'A septic draft you can open tomorrow', d: 'Tell me the septic work you do and the areas your trucks reach. A day later a working site made from those details is ready for you to look through, free of charge, and you decide whether it ever launches.' },
-        { icon: 'search', t: 'Written for septic searches', d: 'Pumping, inspections and drain field repair each have their own page, along with every town you serve. Every month after launch I publish two articles about common septic questions and update the SEO as Google moves.' },
+        { icon: 'clock', t: 'A septic site you can open tomorrow', d: 'Tell me the septic work you do and the areas your trucks reach. A day later a working site made from those details is ready for you to look through, free of charge, and you decide whether it ever launches.' },
+        { icon: 'search', t: 'Written for septic searches', d: 'Pumping, inspections and drain field repair each have their own page, along with every town you serve. Every month after launch I publish two articles about common septic questions and update the SEO as Google\'s results change.' },
       ],
       facts: [
         { n: '$0', d: 'to preview your site' },
-        { n: '24 hrs', d: 'until your draft is up' },
+        { n: '24 hrs', d: 'until your site is up' },
         { n: 'SEO', d: 'on each septic page' },
         { n: 'Monthly', d: 'cancel when you want' },
       ],
@@ -686,7 +686,7 @@ export const industryPages: Record<string, any> = {
       eyebrow: 'Everything included',
       title: ['What comes with', 'a septic site'],
       cards: [
-        { icon: 'search', t: 'Search basics', d: 'Page titles and descriptions borrow the wording homeowners use when a tank is due for pumping or a sale calls for an inspection, pages load fast, and schema spells out your services and base for Google.' },
+        { icon: 'search', t: 'Search basics', d: 'Page titles and descriptions borrow the wording homeowners use when a tank is due for pumping or a sale calls for an inspection, pages load fast, and schema spells out your services and location for Google.' },
         { icon: 'layers', t: 'Pumping, inspection and repair pages', d: 'Pumping, inspection and drain field repair are different jobs with different triggers, so they\'re written up on separate pages for the homeowner facing each one.' },
         { icon: 'map', t: 'Pages for your service towns', d: 'Each town your trucks cover gets its own page, helping you show up when people search for septic help by city name.' },
         { icon: 'star', t: 'Registration and reviews', d: 'Your septic contractor registration number can appear in the footer and next to your Google reviews, where homeowners size up septic companies.' },
@@ -706,7 +706,7 @@ export const industryPages: Record<string, any> = {
     },
     pricing: {
       title: ['Septic company', 'website pricing'],
-      lede: 'Septic companies have the same two plans as everyone I work with. The template plan starts from a design shown above, and a custom build makes sense for a company with a wide range of services or several yards.',
+      lede: 'Septic companies have the same two plans as everyone I work with. The template plan starts from a design shown above, and a custom build makes sense for a company with a wide range of services or several locations.',
       tiers: [
         { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'Pick any of the four septic designs and I finish it with your logo, services and service towns.' },
         { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design made from scratch for your septic business, covering each service and location you run.' },
@@ -714,7 +714,7 @@ export const industryPages: Record<string, any> = {
     },
     designer: {
       title: 'Who builds your septic site',
-      text: 'Every septic site at Porchlight is planned, written and put live by me, Johnny Wilson, here in Lake Mary. I also make the monthly updates after it goes live, so you deal with the same person from start to finish.',
+      text: 'Every septic site at Porchlight is planned, written and launched by me, Johnny Wilson, here in Lake Mary. I also make the monthly updates after it goes live, so you deal with the same person from start to finish.',
       facts: [{ n: '100%', d: 'of new sites on page one' }, { n: '200+', d: 'websites launched' }, { n: '7+', d: 'years building sites' }],
     },
     faqTitle: 'Septic website questions',
@@ -736,16 +736,16 @@ export const industryPages: Record<string, any> = {
     path: '/website-design/screen-enclosures',
     trade: 'Screen enclosure',
     h1: ['Websites for', 'screen enclosure companies'],
-    intro: 'Torn panels on a pool cage, a lanai that lets the bugs in or a patio that needs screening all start with a local search. I build screen enclosure websites to show up when homeowners look, and a free draft of your site is yours to look at within 24 hours.',
+    intro: 'Torn panels on a pool cage, a lanai that lets the bugs in or a patio that needs screening all start with a local search. I build screen enclosure websites to show up when homeowners look, and you can look through a free preview of your site within 24 hours.',
     edge: {
       title: ['See it free,', 'then climb on Google'],
       cards: [
-        { icon: 'clock', t: 'Your enclosure draft, ready tomorrow', d: 'Send me the kinds of enclosure jobs you handle and the towns on your route. Come the following day, a working version using those details is waiting, looking costs nothing, and launching is up to you.' },
+        { icon: 'clock', t: 'Your enclosure site, ready tomorrow', d: 'Send me the kinds of enclosure jobs you handle and the towns on your route. The next day, a working version with those details is waiting for you. Looking costs nothing, and launching is up to you.' },
         { icon: 'search', t: 'Shaped by enclosure searches', d: 'Pool enclosures, rescreening and patio enclosures each have a dedicated page, as does every town on your list. Two articles a month follow after launch, answering questions homeowners have about their cages, and I keep tuning the SEO when Google shifts.' },
       ],
       facts: [
-        { n: '$0', d: 'to see your draft' },
-        { n: '24 hrs', d: 'to a working draft' },
+        { n: '$0', d: 'to see your site' },
+        { n: '24 hrs', d: 'to a working site' },
         { n: 'SEO', d: 'on each enclosure page' },
         { n: 'Monthly', d: 'end it anytime' },
       ],
@@ -782,8 +782,8 @@ export const industryPages: Record<string, any> = {
     },
     designer: {
       title: 'Who makes your enclosure site',
-      text: 'Johnny Wilson here: I take each enclosure site Porchlight puts out from first sketch to launch, writing included, in Lake Mary, and I make its monthly updates afterward, so you never have to wonder who is working on it.',
-      facts: [{ n: '100%', d: 'of launches now on page one' }, { n: '200+', d: 'sites live for clients' }, { n: '7+', d: 'years in web design' }],
+      text: 'I\'m Johnny Wilson. From Lake Mary, I handle the design, copy and launch of each enclosure site Porchlight builds, then make its monthly updates myself, so you never have to wonder who is working on it.',
+      facts: [{ n: '100%', d: 'of recent builds on page one' }, { n: '200+', d: 'sites live for clients' }, { n: '7+', d: 'years in web design' }],
     },
     faqTitle: 'Enclosure website questions',
     faqLede: ['Prefer to ask about an enclosure company site by phone? Call', 'and leave a message if I miss you.'],
@@ -945,6 +945,10 @@ export const servicePages: Record<string, any> = {
       { n: 'SEO', d: 'built into every page' },
       { n: 'Monthly', d: 'plans, cancel anytime' },
     ],
+    trades: {
+      eyebrow: 'Templates',
+      title: ['Websites built', 'for your trade'],
+    },
     samples: {
       eyebrow: 'Sample sites',
       title: ['Concept sites', 'you can click through'],
