@@ -106,6 +106,10 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
     focus: 'Terms of Service',
     description: 'Read the Terms of Service for using the website of Porchlight Marketing, a local marketing agency in Lake Mary, FL.',
   },
+  'client-policies': {
+    focus: 'Client Policies',
+    description: 'Read the Client Policies for Porchlight Marketing in Lake Mary, FL, covering payments, cancellations, ownership, website images and leads.',
+  },
   'not-found': {
     focus: 'Page Not Found',
     description: 'Page not found. Head back to Porchlight Marketing in Lake Mary, FL for local SEO and web design for home service businesses.',
