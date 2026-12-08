@@ -11,7 +11,6 @@ const checks = [
   { t: 'Google Maps and search', d: 'Where your business shows up today for the services and towns that matter to you.' },
   { t: 'Your Google Business Profile', d: 'Categories, services, hours and reviews, and what is holding the listing back.' },
   { t: 'Your website', d: 'Service pages, content, speed, mobile use and how easily Google can read the site.' },
-  { t: 'Nearby competitors', d: 'Who is outranking you, and what they are doing that you aren\'t yet.' },
 ];
 ---
 <BaseLayout title={seo.title} description={seo.description} current="free-audit" schema={pageSchema('ContactPage', '/free-audit', 'free-audit')}>
@@ -19,7 +18,6 @@ const checks = [
     <section class="hero">
       <div class="wrap form-layout">
         <div class="form-intro">
-          <span class="eyebrow">Free audit</span>
           <h1>A free audit of <span class="grad-text">your website</span></h1>
           <p class="lede">Send me your website and I'll look at how your business shows up on Google. You'll hear what I found and what I would fix first.</p>
           <h2 class="list-title">What I look at</h2>
@@ -29,7 +27,6 @@ const checks = [
           <p class="audit-call">Prefer to talk? Call <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
         </div>
         <div class="form-panel">
-          <h2 class="form-title">Request your free audit</h2>
           <AuditForm id="free-audit" formName="Free audit request" business websiteRequired gbp note={false} messageLabel="What would you like help with?" messagePlaceholder="The services you want more of, the towns you serve, or anything that isn't working." />
         </div>
       </div>

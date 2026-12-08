@@ -1237,7 +1237,7 @@ a.btn[href^="tel:"] { text-decoration: none; }
 .field input, .field textarea, .field select { color: var(--text-h); background: rgba(255, 255, 255, .04); border: 1px solid var(--line-2); border-radius: 10px; }
 .field input:focus, .field textarea:focus, .field select:focus { background: rgba(255, 255, 255, .06); border-color: rgba(var(--glow), .6); box-shadow: 0 0 0 3px rgba(var(--glow), .15); }
 .field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
-.checkset label { border-color: var(--line-2); color: var(--text-2); }
+.checkset label { border-color: var(--line-2); color: var(--text-2); background: rgba(255, 255, 255, .04); }
 .checkset input { accent-color: var(--amber); }
 .checkset label:has(input:checked) { border-color: rgba(var(--glow), .6); background: rgba(var(--glow), .08); color: var(--text-h); }
 .form-note { color: var(--text-2); }
