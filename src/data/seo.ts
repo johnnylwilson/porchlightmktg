@@ -16,15 +16,15 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
 
   home: {
     focus: 'Marketing Agency',
-    description: 'Porchlight Marketing is a marketing agency in Lake Mary, FL that helps local businesses get found on Google and turn that visibility into calls and quotes.',
+    description: 'Porchlight Marketing is a marketing agency in Lake Mary, FL helping home service businesses get found on Google and turn those searches into calls and quotes.',
   },
   'local-seo': {
     focus: 'Local SEO',
-    description: 'Local SEO from Porchlight Marketing in Lake Mary, FL. Show up in Google Maps and local search, and turn that visibility into calls. Start with a free SEO audit.',
+    description: 'Local SEO for home service businesses from Porchlight Marketing in Lake Mary, FL. Show up in Google Maps and local search, starting with a free SEO audit.',
   },
   'website-design': {
     focus: 'Website Design',
-    description: 'Website design from Porchlight Marketing in Lake Mary, FL. See a free, working preview of your new site within 24 hours, and pay only if you want it live.',
+    description: 'Website design for home service businesses from Porchlight Marketing in Lake Mary, FL. See a free, working preview within 24 hours and pay only if you want it live.',
   },
   'roofing-websites': {
     focus: 'Websites for Roofing Companies',
@@ -84,7 +84,7 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
   },
   about: {
     focus: 'About Us',
-    description: 'Learn more about us at Porchlight Marketing, a local marketing team in Lake Mary, FL helping businesses get found on Google and earn more calls and inquiries.',
+    description: 'Learn more about us at Porchlight Marketing in Lake Mary, FL, where I help home service businesses get found on Google and earn more calls and quote requests.',
   },
   contact: {
     focus: 'Contact Us',
@@ -96,7 +96,7 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
   },
   blog: {
     focus: 'Marketing Blog',
-    description: 'The Porchlight Marketing blog from Lake Mary, FL. Plain-language guides on local SEO and websites built for local businesses.',
+    description: 'The Porchlight Marketing blog from Lake Mary, FL, with guides on local SEO and websites for home service businesses and other local companies.',
   },
   'privacy-policy': {
     focus: 'Privacy Policy',
@@ -108,7 +108,7 @@ export const pageSeo: Record<string, { focus: string; description: string }> = {
   },
   'not-found': {
     focus: 'Page Not Found',
-    description: 'Page not found. Head back to Porchlight Marketing in Lake Mary, FL for local SEO and web design for local businesses.',
+    description: 'Page not found. Head back to Porchlight Marketing in Lake Mary, FL for local SEO and web design for home service businesses.',
   },
 };
 

@@ -40,7 +40,7 @@ export function businessSchema() {
       },
     ],
     founder: { '@id': PERSON_ID },
-    knowsAbout: ['Local SEO', 'Web Design', 'Google Business Profile'],
+    knowsAbout: ['Local SEO', 'Web Design', 'Google Business Profile', 'Home service marketing'],
     // Other official profiles for the business. Add the Google Business Profile link here once it's live.
     sameAs: [site.linkedin],
   };

@@ -2,8 +2,8 @@
 export const site = {
   name: 'Porchlight Marketing',
   tagline: 'Make a name around town.',
-  description: 'Marketing for local businesses.',
-  positioning: 'Porchlight is a Lake Mary marketing agency that helps local businesses get found on Google and turn that visibility into calls, bookings, and quote requests.',
+  description: 'Marketing for home service businesses.',
+  positioning: 'Porchlight is a Lake Mary marketing agency that builds SEO-optimized websites for home service businesses, turning Google searches into calls, bookings, and quote requests.',
   phone: '(407) 529-8737',
   phoneHref: '+14075298737',
   hours: 'Monday to Friday, 9 AM to 5 PM',
@@ -828,7 +828,7 @@ export const servicePages: Record<string, any> = {
   'local-seo': {
     name: 'Local SEO',
     h1: 'Local SEO',
-    intro: 'Local SEO (search engine optimization) helps nearby customers find your business on Google when they search for the services you offer, whether you\'re improving the website you have or launching a new one.',
+    intro: 'Local SEO (search engine optimization) helps nearby customers find your business on Google when they search for the services you offer, with the website you have now or a new one.',
     bullets: [
       'Show up on Google for the core services your business provides',
       'Get seen in the Google Maps results people check first',
@@ -838,7 +838,7 @@ export const servicePages: Record<string, any> = {
     ctaHref: '/free-audit',
     visual: 'map',
     statsTitle: 'When somebody searches for your services, will they find your business?',
-    statsIntro: 'Most people check Google first when they need a nearby business. Only a handful of companies earn the most visible spots, so if your website and Google Business Profile aren\'t set up well, those customers may choose a competitor. <em>Local SEO helps your business show up when people in your area are actively searching for the services you provide.</em>',
+    statsIntro: 'When the AC quits or a pipe starts leaking, most homeowners check Google first. Only a handful of companies earn the most visible spots, so if your website and Google Business Profile aren\'t set up well, those customers may choose a competitor. <em>Local SEO helps your business show up when people in your area are actively searching for the services you provide.</em>',
     stats: [
       { n: '71%', d: 'Of consumers use Google Search at some point during a local search', s: 'BrightLocal, 2026' },
       { n: '54%', d: 'Of clicks go to the top three organic Google results', s: 'Backlinko' },
@@ -858,7 +858,7 @@ export const servicePages: Record<string, any> = {
     offerTitle: 'Services I can build into your custom plan',
     offers: [
       { icon: 'map', t: 'Google Business Profile', d: 'Categories, services, service areas, hours, and photos set up accurately so your listing is ready for Maps searches.' },
-      { icon: 'layout', t: 'Service pages', d: 'A clear page for each service you want more of, written around how people actually search for it.' },
+      { icon: 'layout', t: 'Service pages', d: 'A clear page for each service you want more of, like AC repair or drain cleaning, written around how homeowners search for it.' },
       { icon: 'pin', t: 'Location pages', d: 'Useful pages for the nearby towns you serve, each with content written for that area.' },
       { icon: 'gear', t: 'Technical cleanup', d: 'Indexing, site speed, mobile performance, and schema handled so Google can read your site easily.' },
       { icon: 'star', t: 'Reviews and listings', d: 'A simple routine for earning reviews, plus consistent business details across the directories that matter.' },
@@ -876,7 +876,7 @@ export const servicePages: Record<string, any> = {
     ],
     bio: {
       title: 'What sets my local SEO work apart',
-      text: 'My years of hands-on search work shape every project, so your plan is built on what consistently helps local businesses show up in Google Maps and search. That means pages matched to the towns you serve, a site that stays fast and easy for Google to read, and close attention to where you rank and how many people visit. I handle the work myself from the kickoff audit until your updates go live, and explain each change in plain terms.',
+      text: 'My years of hands-on search work shape every project, so your plan is built on what consistently helps home service businesses show up in Google Maps and search. That means pages matched to the towns you serve, a site that stays fast and easy for Google to read, and close attention to where you rank and how many people visit. I handle the work myself from the kickoff audit until your updates go live, and explain each change in plain terms.',
       facts: [{ n: '100%', d: 'of new sites reached page one' }, { n: '200+', d: 'sites built or upgraded' }, { n: '7+', d: 'years of experience' }],
     },
     pricing: {
@@ -964,7 +964,7 @@ export const servicePages: Record<string, any> = {
       title: ['Simple pricing,', 'month to month'],
       intro: 'One launch fee to build and publish your site, then a monthly plan that covers everything in your ongoing care plan.',
       tiers: [
-        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of four proven designs, set up for your industry and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service', 'Your own photos added anytime you send them'] },
+        { name: 'Template site', launch: '$279', monthly: '$279', blurb: 'One of four proven designs, set up for your trade and your business.', items: ['Your logo, colors, fonts and copy', 'Up to 3 services', 'Up to 3 service areas', 'Up to 2 office locations', 'Local SEO built in: page titles, schema and a page for each service', 'Your own photos added anytime you send them'] },
         { name: 'Custom site', launch: '$679+', monthly: '$379', blurb: 'A design made from scratch around your brand, sized to fit your business.', items: ['A one-of-a-kind design', 'As many services, offices and service areas as you need', 'Local SEO optimization for every service and area page', 'A preview of key pages first', 'Your quote arrives with the preview'] },
       ],
       note: 'Launch fees are paid once. Monthly plans can be canceled anytime.',
@@ -991,7 +991,7 @@ export const areas = [
     slug: 'heathrow-fl',
     city: 'Heathrow',
     description: 'Porchlight Marketing is a marketing agency serving Heathrow, FL, with local SEO and web design for businesses along the International Parkway corridor.',
-    lede: 'Heathrow is right next door to my home base in Lake Mary, so I know how busy the International Parkway corridor gets. I help Heathrow businesses show up when nearby customers search, and make it easy for those customers to get in touch.',
+    lede: 'Heathrow is right next door to my home base in Lake Mary, so I know how busy the International Parkway corridor gets. I help Heathrow contractors and other local businesses show up when nearby customers search, and make it easy for those customers to get in touch.',
     servicesTitle: 'Ways I can help Heathrow businesses get found',
     services: {
       'local-seo': 'Heathrow and Lake Mary searches often overlap on Google Maps. I make sure your profile, service pages, and reviews point clearly to Heathrow, so you stand out to the customers closest to you.',
@@ -1013,7 +1013,7 @@ export const areas = [
   {
     slug: 'longwood-fl',
     city: 'Longwood',
-    description: 'Looking for a marketing agency in Longwood, FL? Porchlight Marketing helps local businesses show up on Google with local SEO and websites that bring in calls.',
+    description: 'Looking for a marketing agency in Longwood, FL? Porchlight Marketing helps home service businesses and other local companies show up on Google with local SEO and websites that bring in calls.',
     lede: 'From the shops in the historic district to the businesses along State Road 434, Longwood has plenty of local competition. I help Longwood businesses stand out on Google so more of the people searching nearby pick up the phone.',
     servicesTitle: 'Marketing services for Longwood',
     services: {
@@ -1053,14 +1053,14 @@ export const areas = [
     ctaTitle: 'Start the conversation',
     ctaText: 'Share a few details about your business and request a free preview of your new website. For businesses near downtown Sanford, I\'m also available to meet in person.',
     aboutTitle: 'Experience in local marketing',
-    aboutText: 'Over the past seven-plus years, I\'ve helped small businesses with web design and local SEO. I work from Lake Mary, next door to Sanford, and I manage every client account myself, so the person you talk to is the person doing the work.',
+    aboutText: 'Over the past seven-plus years, I\'ve helped home service companies and other small businesses with web design and local SEO. I work from Lake Mary, next door to Sanford, and I manage every client account myself, so the person you talk to is the person doing the work.',
     gbpHeading: 'Working with Sanford businesses from Lake Mary, FL',
   },
   {
     slug: 'winter-springs-fl',
     city: 'Winter Springs',
     description: 'Porchlight Marketing is a marketing agency helping Winter Springs, FL businesses with local SEO and web design that make it easier for nearby customers to reach out.',
-    lede: 'Between the Town Center on State Road 434 and the neighborhoods along the Cross Seminole Trail, Winter Springs residents have plenty of local choices. I help Winter Springs businesses show up clearly when those residents search.',
+    lede: 'Between the Town Center on State Road 434 and the neighborhoods along the Cross Seminole Trail, Winter Springs residents have plenty of local choices. I help Winter Springs home service businesses and other local companies show up clearly when those residents search.',
     servicesTitle: 'Local marketing for Winter Springs',
     services: {
       'local-seo': 'Winter Springs sits between Oviedo, Longwood, and Casselberry, so map results can get crowded. I help your listing and website make it clear that you serve Winter Springs.',

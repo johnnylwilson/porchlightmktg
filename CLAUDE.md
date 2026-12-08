@@ -3,9 +3,12 @@
 Read this before changing copy or pages. These are decisions Johnny has already made.
 
 ## Copy
-- No duplicate content: every sentence and every heading is unique to its page, even short headings
-  (only names like plan names, service names and demo business names may repeat). Check headings for exact repeats
-  separately from the 7-word duplicate sweep.
+- Keep duplicate content to a minimum: write each page's copy for that page, never copy a page and swap the trade
+  or city, and keep headings distinct. A short phrase or a natural sentence that repeats is fine when it reads well,
+  is minor and won't affect SEO. Don't twist copy into awkward wording just to avoid a repeat.
+  Still run the duplicate sweep and heading check, and judge what they flag.
+- Audience: home service businesses (roofers, plumbers, HVAC, pool, pest control...). Say "home service business(es)"
+  where it fits; "local businesses" can still appear here and there.
 - Don't write "plain language", "plain English", "everyday words" or similar. It reads as AI. Just describe the work.
 - No em dashes, no promises, no jargon, not salesy, first person.
 - Keep headings short and simple (e.g. "Google ready from day one").
