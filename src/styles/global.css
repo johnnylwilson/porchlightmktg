@@ -161,9 +161,15 @@ strong { font-weight: 600; }
   .mobile-panel { display: block; border-top: 1px solid var(--sand); background: var(--cream); padding-block: 1rem 1.5rem; }
   .mobile-panel[hidden] { display: none !important; }
   .mobile-panel ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .1rem; }
-  .mobile-panel a.m-link { display: block; padding: .75rem .25rem; text-decoration: none; font-size: 1.1rem; border-bottom: 1px solid rgba(236, 231, 220, .6); }
+  .mobile-panel a.m-link, .mobile-panel summary.m-link { display: block; padding: .75rem .25rem; text-decoration: none; font-size: 1.1rem; border-bottom: 1px solid rgba(236, 231, 220, .6); }
   .mobile-panel .m-sub { padding-left: 1rem; font-size: 1rem !important; color: var(--muted); }
   .mobile-panel .phone-line { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+  /* Industries collapse into a dropdown in the mobile menu */
+  .mobile-panel .m-group summary.m-link { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+  .mobile-panel .m-group summary::-webkit-details-marker { display: none; }
+  .mobile-panel .m-group summary .chev { width: 14px; height: 14px; transition: transform .2s ease; }
+  .mobile-panel .m-group[open] summary .chev { transform: rotate(180deg); }
+  .mobile-panel .m-group ul { margin: 0; }
 }
 
 /* The porch light ----------------------------------------------------- */
@@ -895,7 +901,7 @@ main .porchlight:not(.porch-art .porchlight), main .lamp:not(.porch-art .lamp) {
 .menu-toggle { border-color: var(--line-2); color: var(--text-h); }
 @media (max-width: 960px) {
   .mobile-panel { background: rgba(6, 10, 20, .97); border-top-color: var(--line); }
-  .mobile-panel a.m-link { color: var(--text-h); border-bottom-color: var(--line); }
+  .mobile-panel a.m-link, .mobile-panel summary.m-link { color: var(--text-h); border-bottom-color: var(--line); }
   .mobile-panel .m-sub { color: var(--text-2); }
   .mobile-panel .phone-line { color: var(--text-2); }
 }

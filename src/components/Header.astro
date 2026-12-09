@@ -54,9 +54,16 @@ const here = (key: string) => (current === key ? 'page' : undefined);
         {services.map((s) => (
           <li><a class="m-link m-sub" href={`/${s.slug}`}>{s.name}</a></li>
         ))}
-        {industries.map((i) => (
-          <li><a class="m-link m-sub" href={industryPages[i.slug].path}>{i.nav} websites</a></li>
-        ))}
+        <li>
+          <details class="m-group">
+            <summary class="m-link">Industries <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"></path></svg></summary>
+            <ul>
+              {industries.map((i) => (
+                <li><a class="m-link m-sub" href={industryPages[i.slug].path}>{i.nav} websites</a></li>
+              ))}
+            </ul>
+          </details>
+        </li>
         <li><a class="m-link" href="/about">About</a></li>
         <li><a class="m-link" href="/portfolio">Portfolio</a></li>
         <li><a class="m-link" href="/blogs">Blog</a></li>
