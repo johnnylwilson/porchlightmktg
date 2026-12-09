@@ -1487,3 +1487,10 @@ a.sample-card:hover .text-link { color: rgb(var(--glow)); }
 /* Homepage and service pages: the location eyebrow sits inside the H1 */
 .hero h1 > span.hg { display: block; }
 .hero h1 .eyebrow { display: flex; width: fit-content; margin: 0 0 22px; font-family: var(--font-body); line-height: 1.4; }
+
+/* Homepage "Why Porchlight": on phones the buttons sit below the four points */
+.why-cta--mobile { display: none !important; }
+@media (max-width: 760px) {
+  .why-cta { display: none !important; }
+  .why-cta--mobile { display: flex !important; margin-top: -16px; }
+}
