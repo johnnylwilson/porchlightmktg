@@ -29,7 +29,7 @@ const svc = services.find((s) => s.name === post.service)!;
 const sp = servicePages[svc.slug];
 const related = posts
   .filter((p) => p.id !== entry.id && p.data.service === post.service)
-  .sort((a, b) => a.data.order - b.data.order)
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.data.order - a.data.order) // newest first
   .slice(0, 3);
 // Keep the row at three columns; empty slots fill any gap.
 const emptySlots = Array.from({ length: Math.max(0, 3 - related.length) });

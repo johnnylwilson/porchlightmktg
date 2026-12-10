@@ -32,7 +32,7 @@ const auditHref = s.ctaHref;
 const testimonial = (testimonials as Record<string, { quote: string; name: string; role: string }>)[s.testimonial];
 
 const posts = await getCollection('blog', ({ data }) => !data.draft && data.service === s.blogService);
-const related = posts.sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const related = posts.sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.data.order - a.data.order).slice(0, 3); // newest first
 const work = (await getCollection('portfolio', ({ data }) => !data.draft && data.category === s.name)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 const blogTitle = `More on ${s.blogService === 'Local SEO' ? 'local SEO' : s.blogService}`;
 ---

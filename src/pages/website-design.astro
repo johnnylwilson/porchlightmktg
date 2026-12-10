@@ -16,7 +16,7 @@ import { seoFor } from '../data/seo';
 
 const s = servicePages['website-design'];
 const seo = seoFor('website-design');
-const posts = (await getCollection('blog', ({ data }) => !data.draft && data.service === s.blogService)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.service === s.blogService)).sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.data.order - a.data.order).slice(0, 3); // newest first
 const hero = sampleSites[0];
 const work = (await getCollection('portfolio', ({ data }) => !data.draft && data.category === s.name)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---

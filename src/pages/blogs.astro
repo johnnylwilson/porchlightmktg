@@ -9,8 +9,9 @@ import { seoFor } from '../data/seo';
 
 const seo = seoFor('blog');
 const serviceOrder = ['Local SEO', 'Web Design'];
+// Newest first; posts from the same day keep the service order, latest first.
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => serviceOrder.indexOf(a.data.service) - serviceOrder.indexOf(b.data.service) || a.data.order - b.data.order,
+  (a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || serviceOrder.indexOf(b.data.service) - serviceOrder.indexOf(a.data.service) || b.data.order - a.data.order,
 );
 ---
 <BaseLayout title={seo.title} description={seo.description} current="blog" schema={pageSchema('CollectionPage', '/blogs', 'blog')}>
